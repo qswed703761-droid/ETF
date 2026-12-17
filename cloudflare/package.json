@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler dev --test-scheduled",
     "deploy": "wrangler deploy",
-    "test": "node --test test/"
+    "test": "node --test test/radar.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4"
