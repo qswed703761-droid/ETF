@@ -12,7 +12,7 @@ crons = ["*/5 7-10 * * 1-5"]
 [[d1_databases]]
 binding = "DB"
 database_name = "etf-tools"
-database_id = "請填入 npx wrangler d1 create etf-tools 印出的 database_id"
+database_id = "4b3e5227-76b5-4621-9766-7fa539cb371e"
 
 # 頁面樣板直接打包進 Worker
 [[rules]]
@@ -28,7 +28,7 @@ CALC_BATCH = "3"
 # 設 "0" 可暫停 Telegram 推播
 TG_ENABLED = "1"
 # 部署後填入 Worker 網址，推播訊息會附上雷達頁連結，例如 https://etf-tools.你的帳號.workers.dev
-SITE_URL = ""
+SITE_URL = "https://etf-tools.qswed703761.workers.dev"
 
 [observability]
 enabled = true
