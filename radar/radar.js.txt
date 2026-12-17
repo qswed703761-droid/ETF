@@ -1,0 +1,124 @@
+<script>
+{
+const ALL=__DATA__;
+const $=id=>document.getElementById(id);
+const pc=(x,d=1)=>(x>0?'+':'')+(x*100).toFixed(d)+'%';
+const wan=x=>(x/1e4).toFixed(1)+'萬';
+const sw=x=>(x>0?'+':'')+wan(x);
+const md=s=>{const [y,m,d]=s.split('-');return +m+'/'+ +d};
+const ymd=s=>s.replaceAll('-','/');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV={'常見':0,'少見':1,'稀少':2,'極罕見':3};
+const codes=Object.keys(ALL);
+const order=[...codes].sort((a,b)=>ALL[b].score-ALL[a].score||ALL[a].z-ALL[b].z);
+const latest=codes.map(c=>ALL[c].latest).sort().pop();
+$('asof').textContent='證交所資料・收盤至 '+ymd(latest)+'・共 '+codes.length+' 檔熱門上市 ETF';
+const hit=order.filter(c=>LV[ALL[c].label]>=2);
+$('head').innerHTML=hit.length?`<b>${hit.length} 檔</b>跌到「稀少」等級，${esc(ALL[order[0]].code)} 分數最高`:'目前沒有 ETF 跌到「稀少」等級';
+// ranking
+const kinds=['全部','市值型','高股息','主動式','槓桿','反向'];
+let kind='全部',only=false,cur=null;
+$('kinds').innerHTML=kinds.map(k=>`<button data-k="${k}" aria-pressed="${k==kind}">${k}</button>`).join('');
+$('kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('kinds').children)x.setAttribute('aria-pressed',x.dataset.k==kind);list()});
+$('only').addEventListener('click',()=>{only=!only;$('only').setAttribute('aria-pressed',only);list()});
+function list(){
+ const rows=order.filter(c=>(kind=='全部'||ALL[c].kind==kind)&&(!only||LV[ALL[c].label]>=1));
+ $('rk').innerHTML=rows.length?rows.map((c,i)=>{const e=ALL[c];return `<tr data-c="${esc(c)}" class="${c==cur?'sel':''}"><td>${i+1}</td><td class="nm"><b>${esc(e.code)}</b>${esc(e.name)}<small>${esc(e.kind)}・${e.label}${e.short?'・上市未滿2年':''}</small></td><td><span class="sc l${LV[e.label]}">${e.score}</span></td><td class="${e.cur<0?'dn':'up'}">${pc(e.cur)}</td><td>${e.close.toFixed(2)}</td></tr>`}).join(''):'<tr><td colspan="5" class="na">沒有符合的 ETF</td></tr>';
+}
+$('rk').addEventListener('click',e=>{const r=e.target.closest('tr[data-c]');if(!r)return;show(r.dataset.c);$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('pick').innerHTML=order.map(c=>`<option value="${esc(c)}">${esc(c)} ${esc(ALL[c].name)}（${ALL[c].label} ${ALL[c].score}）</option>`).join('');
+$('pick').addEventListener('change',e=>show(e.target.value));
+let D,tab='A';
+const svg=$('ch');
+function draw(){
+ if(!D)return;
+ const W=svg.clientWidth||340,H=190,L=44,R=8,T=10,B=24,pts=D.chart;
+ const lines=[1,2,3].map(k=>(D.mu-k*D.sd)*100);
+ const vals=pts.map(p=>p[1]).concat(lines);
+ const lo=Math.min(...vals)-1,hi=Math.max(...vals)+1;
+ const x=i=>L+(W-L-R)*i/Math.max(1,pts.length-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+ const col=['var(--blue)','#e8873a','var(--hot)'];
+ let s=lines.map((v,k)=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${col[k]}" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end" style="fill:${col[k]}">${v.toFixed(1)}%</text>`).join('');
+ s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
+ s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${pts.map((p,i)=>x(i)+','+y(p[1])).join(' ')}"/>`;
+ const l=pts[pts.length-1];
+ s+=`<circle cx="${x(pts.length-1)}" cy="${y(l[1])}" r="5" fill="var(--hot)"/>`;
+ s+=`<text x="${W-R}" y="${H-6}" text-anchor="end">${md(l[0])}</text><text x="${L}" y="${H-6}">${md(pts[0][0])}</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+function ranks(rows){
+ const ok=rows.filter(r=>r.days>=3);
+ const byRet=[...ok].sort((a,b)=>b.ret-a.ret).slice(0,3).map(r=>r.th);
+ const best=ok.length?ok.reduce((a,b)=>b.profit>a.profit?b:a).th:null;
+ return {byRet,best};
+}
+function show(c){
+ cur=c;D=ALL[c];$('pick').value=c;list();
+ try{history.replaceState(null,'','#etf-'+c)}catch(e){}
+ const f=[];
+ if(D.short)f.push(`上市未滿 2 年：資料從 ${ymd(D.first)} 起，回測從 ${ymd(D.win)} 起（${D.days} 個交易日、定期定額 ${D.dca} 期），Z 值也只用這段期間算${D.hist<240?'，樣本不到一年，請保守看待':''}。`);
+ if(D.kind=='槓桿')f.push('槓桿 ETF 每天追蹤指數的 2 倍報酬，10 日漲跌幅大約是一般 ETF 的 2 倍，而且盤整時會有複利耗損。同樣是 -10%，對它來說比對 0050 常見得多，門檻要放在一起比較時請留意。');
+ if(D.kind=='反向')f.push('反向 ETF 在大盤下跌時上漲，所以它的「回檔」其實是大盤在漲。它每天重設，長期持有會有耗損，這裡的回測只供對照，不適合當作逢低加碼的對象。');
+ const sp=D.events.filter(e=>e[0]=='split');
+ if(sp.length)f.push(sp.map(e=>`${ymd(e[1])} ${e[2]>1?'分割 1 拆 '+e[2]:'反分割 '+Math.round(1/e[2])+' 合 1'}`).join('、')+'，之前的價格已依比例換算接上。');
+ $('flags').innerHTML=f.map(s=>`<div class="flag">${s}</div>`).join('');
+ $('rare').textContent='● '+D.label+'｜'+D.score;
+ $('z').innerHTML=(D.z>0?'+':'')+D.z.toFixed(2)+'<small>σ</small>';
+ $('dot').style.left=Math.min(100,Math.max(0,-D.z/3*100))+'%';
+ $('pct').innerHTML=`${D.short?ymd(D.win)+' 以來':'近 2 年'}只有 <b class="num">${(D.pct*100).toFixed(1)}%</b> 的交易日跌得比現在深`;
+ draw();
+ const rA=ranks(D.res.A);
+ $('now2').innerHTML=`${esc(D.code)} 目前 10 日漲跌幅 <b class="num" style="color:var(--hot)">${pc(D.cur)}</b>（${ymd(D.ref)} → ${ymd(D.latest)}）`;
+ $('tops').innerHTML=rA.byRet.length?rA.byRet.map((t,i)=>`<div class="${D.cur<-t/100?'on':''}"><small><span class="lamp"></span>第 ${i+1} 名</small><b>-${t}%</b></div>`).join(''):'<p class="na">沒有任何門檻觸發 3 天以上，無法排名。</p>';
+ const per=c=='0050'?`近 8 年（${ymd(D.e0)} 起）`:`${ymd(D.e0)} 起（目前只有這段資料）`;
+ $('exsub').textContent=`回測：${per}10 日漲跌幅跌到 ${pc(D.cur)} 以下進場，之後 4／12／24 週的表現`;
+ if(D.cur>=0){$('ex').innerHTML='<p>目前 10 日漲跌幅不是負的，沒有回檔可比對。</p>'}
+ else if(D.eps.length>=8){
+  $('ex').innerHTML=[4,12,24].map(w=>{const v=D.fwd[w];return v.n?`<p><b>${w} 週後</b>：平均 <span class="${v.mean>0?'up':'dn'}">${pc(v.mean)}</span>、中位數 ${pc(v.median)}、上漲機率 ${(v.win*100).toFixed(0)}%（${v.n} 次）</p>`:`<p><b>${w} 週後</b>：還沒有足夠天數</p>`}).join('');
+ }else{
+  $('ex').innerHTML=`<p><b>樣本不足 ・ 僅 ${D.eps.length} 個波段</b></p><p>需 ≥ 8 個波段才提供平均報酬與上漲機率。</p>${D.eps.length?`<p class="note" style="margin-top:6px">這幾個波段的起點：${D.eps.map(e=>ymd(e[0])+'（'+e[1].toFixed(1)+'%）').join('、')}</p>`:''}`;
+ }
+ $('bth').textContent=`${D.code} 全部加碼門檻`;
+ $('btsub').textContent=`回測：${D.short?'':'近 2 年'}${ymd(D.win)} 起（${D.days} 個交易日）、持有至 ${ymd(D.latest)}`;
+ render(tab);
+}
+const cdesc=()=>`<p style="color:var(--mut)">目前 10 日漲跌幅 <b class="num" style="color:var(--ink)">${pc(D.cur)}</b></p>`;
+function render(k){
+ tab=k;const rows=D.res[k],rk=ranks(rows);
+ $('tA').setAttribute('aria-selected',k=='A');$('tB').setAttribute('aria-selected',k=='B');
+ $('desc').innerHTML=(k=='A'?`<p><b>情境 A：只在回檔時買</b>　平常不買；10 日漲跌幅跌破門檻的<b>每一個交易日</b>買進 5,000 元，全部持有到 ${md(D.latest)} 收盤（含息還原價）。</p>`:`<p><b>情境 B：定期定額＋回檔加碼</b>　每月 10 日（遇休市順延）固定買 5,000 元，共 ${D.dca} 期；另外跌破門檻的每一個交易日<b>再加碼</b> 5,000 元，全部持有到 ${md(D.latest)} 收盤（含息還原價）。</p>`)+cdesc();
+ $('dh').textContent=k=='A'?'買進天數':'加碼天數';
+ let h='';
+ if(k=='B'){const b=D.base,c=b.profit>=0?'up':'dn';h+=`<tr class="base"><td>只做定期定額</td><td>0</td><td>${wan(b.inv)}</td><td class="${c}">${sw(b.profit)}</td><td class="${c}">${pc(b.ret)}</td></tr>`}
+ h+=rows.map(r=>{
+  const n=rk.byRet.indexOf(r.th),hit=D.cur< -r.th/100?'<span class="hit" title="已達門檻"></span>':'';
+  const name=`-${r.th}%${n>=0?`<span class="rk">第${n+1}</span>`:''}${hit}`;
+  if(r.days<3) return `<tr><td>${name}</td><td>${r.days}</td><td class="na">—</td><td class="na">—</td><td class="na">樣本不足</td></tr>`;
+  const c=r.profit>=0?'up':'dn';
+  return `<tr class="${n>=0?'top':''}"><td>${name}</td><td>${r.days}</td><td>${wan(r.inv)}</td><td class="${c}"><span class="${r.th==rk.best?'gold':''}">${sw(r.profit)}</span></td><td class="${c}">${pc(r.ret)}</td></tr>`}).join('');
+ $('tb').innerHTML=h;
+ if(!rk.byRet.length){$('why').innerHTML='<p><b>報酬率高，不等於賺得多</b></p><p>這段期間沒有任何門檻觸發 3 天以上，無法比較。</p>';return}
+ const t=rows.find(r=>r.th==rk.byRet[0]),g=rows.find(r=>r.th==rk.best),verb=k=='A'?'買':'加碼';
+ const cl=x=>x>=0?'up':'dn';
+ $('why').innerHTML=`<p><b>報酬率高，不等於賺得多</b></p><p>報酬率最高的 <b>-${t.th}%</b>：${verb} ${t.days} 天、投入 ${wan(t.inv)}，賺 <span class="${cl(t.profit)}">${sw(t.profit)}</span>（${pc(t.ret)}）</p><p>總獲利最多的 <b>-${g.th}%</b>：${verb} ${g.days} 天、投入 ${wan(g.inv)}，賺 <span class="${cl(g.profit)}">${sw(g.profit)}</span>（${pc(g.ret)}）</p><p>報酬率只是「每一塊錢賺幾%」，總獲利才是真正放進口袋的錢。門檻設得越深，能買的天數越少，報酬率好看但<b>總獲利不多</b>；一直等更大的回檔，錢大多時間都沒在市場裡。</p><p style="color:var(--mut)">投入越多、獲利越多的前提是這段期間有上漲；遇到長期下跌，投入越多帳面虧損也越大。實際要準備多少加碼資金，請依自己的現金流決定。</p>`;
+}
+$('tA').addEventListener('click',()=>render('A'));$('tB').addEventListener('click',()=>render('B'));
+const fromHash=()=>{const h=location.hash.replace('#etf-','');return ALL[h]?h:null};
+window.addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!=cur)show(h)});
+show(fromHash()||order[0]);
+$('meth').innerHTML=[
+ '價格：臺灣證券交易所「個股日成交資訊」每日收盤價。0050 從 2018/11/01 起；其他 13 檔從 2024/11/01（或上市日）起。',
+ '配息：證交所「除權除息計算結果表」，每一次除息都逐筆查金額，並核對除息前收盤價和日成交資訊一致。',
+ '分割：以證交所日成交資訊的漲跌價差反推參考價。0050 2025/6/18 1 拆 4、0052 2025/11/26 1 拆 7、00631L 2026/3/31 1 拆 22、00632R 2024/12/11 7 合 1；之前的價格依比例換算接上。',
+ '含息還原價：配息再投入的總報酬指數，換算成以最新收盤價為基準。所有漲跌幅、獲利、報酬率都用還原價算。',
+ '10 日漲跌幅：今天還原價 ÷ 10 個交易日前還原價 − 1。觸發條件是「低於」門檻。',
+ 'Z 值：目前 10 日漲跌幅減去該檔近 2 年平均，再除以近 2 年標準差（上市未滿 2 年的用上市以來）。圖上虛線就是平均 −1／−2／−3 個標準差。',
+ '加碼分數與等級：分數＝|Z| ÷ 3 × 100（上限 100，Z 為正時 0）；Z 高於 −1σ「常見」、−1σ～−2σ「少見」、−2σ～−3σ「稀少」、低於 −3σ「極罕見」。這是這頁自己的定義，和股魚的分數不同。',
+ '過去經驗的「波段」：10 日漲跌幅跌到目前水準以下的第一天算進場，之後 20 個交易日內再跌破都算同一波段。4／12／24 週＝20／60／120 個交易日。0050 用近 8 年；其他 ETF 目前只抓了 2024/11 起的資料，所以只看這段期間。',
+ '近 2 年從 2024/12/10 起算，讓 2024/12 與 2026/12 的 10 日都在內，定期定額共 25 期。',
+ '0050 和股魚頁面的差異：觸發天數在 -5%～-11% 每格多 1 天，是因為這裡算到 12/16，而 12/16 當天也觸發了；用 12/14 收盤算 Z 值為 −2.13σ，股魚為 −2.14σ。',
+ '挑選方式：依證交所 2026/12/15 上市 ETF 成交值排名，取前段的股票型 ETF，並補上 00713 讓高股息類更完整；槓桿只放成交值最大的 00631L，反向放 00632R。'
+].map(s=>'<li>'+s+'</li>').join('');
+}
+</script></body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上市 ETF 選股器</title>
+<meta name="claude:search" content="上市 ETF 選股器：用證交所官方每日收盤資料，依成交值、成交量、漲跌幅篩選與排序台灣上市 ETF。有一鍵示範情境、關鍵字搜尋、成交量下限、高息/主動式/債券/美國/槓桿/反向標籤，紅漲綠跌的深藍色表格，像看盤軟體的 ETF 排行與篩選器。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#141f47;--line:#26336a;--ink:#eef1fb;--mute:#a6b0d6;--up:#ff5a4a;--dn:#35c47a;--acc:#f7e463;--blue:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+h1{font:800 clamp(32px,6vw,48px)/1.05 "Red Hat Display","PingFang TC","Noto Sans TC",sans-serif;margin:0 0 8px}
+.lead{margin:0 0 4px;font-size:17px}
+.date{color:var(--mute);font-size:14px;margin:0 0 18px}
+.date b{color:var(--acc);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px}
+.stat span{display:block;color:var(--mute);font-size:13px}
+.stat b{font:800 clamp(22px,4.5vw,32px)/1.15 "Red Hat Display",sans-serif}
+.stat .u{color:var(--up)}.stat .d{color:var(--dn)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-width:760px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button,select,input{font:inherit;color:inherit}
+.presets button{min-height:52px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;padding:8px 10px;cursor:pointer;line-height:1.3}
+.presets button.on{background:var(--acc);color:#0b1433}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:760px){.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl .q{grid-column:1/-1}}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+input,select{min-height:44px;font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.chips button.on{background:var(--ink);color:#0b1433;border-color:var(--ink);font-weight:600}
+.ex{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.ex input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.res{margin:10px 0 8px;font-size:15px}
+.res b{color:var(--acc)}
+.tw{border:1px solid var(--line);border-radius:12px;background:var(--panel);max-height:72vh;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#1b2858;z-index:2;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
+th.s{color:var(--acc)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+th:first-child{z-index:3;background:#1b2858}
+td:first-child{min-width:150px;max-width:190px;white-space:normal}
+.c{font-family:"Red Hat Display",sans-serif;font-weight:700}
+.n{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.bar{display:block;height:4px;border-radius:2px;background:var(--acc);margin-top:5px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mute)}
+td small{display:block;font-size:12px}
+.notes{margin-top:22px;font-size:14px;color:var(--mute);max-width:70ch}
+.notes p{margin:0 0 8px}
+.notes a{color:var(--acc)}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>上市 ETF 選股器</h1>
+<p class="lead" id="lead"></p>
+<p class="date">資料日期 <b id="dd"></b>（證交所收盤後公布的快照，不是盤中即時行情）</p>
+
+<div class="stats" id="stats"></div>
+
+<div class="presets" id="presets">
+<button data-p="top">成交值前 10 名</button>
+<button data-p="div">高股息＋量 ≥ 1 萬張</button>
+<button data-p="gain">排除槓桿反向，看漲幅</button>
+<button data-p="all">全部 ETF</button>
+</div>
+
+<div class="ctl">
+<label class="f q">關鍵字（代號或名稱）<input id="q" type="search" placeholder="例如 0050、高息、主動" autocomplete="off"></label>
+<label class="f">成交量下限（張）<input id="mv" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></label>
+<label class="f">排序<select id="sk">
+<option value="val">成交值</option><option value="vol">成交量</option><option value="pct">漲跌幅</option><option value="close">收盤</option><option value="code">代號</option><option value="prem" disabled>差額折溢價（暫無資料）</option>
+</select></label>
+<label class="f">方向<select id="sd"><option value="d">大→小</option><option value="a">小→大</option></select></label>
+</div>
+
+<div class="chips" id="tags"></div>
+<div class="chips" id="dir"></div>
+<label class="ex"><input type="checkbox" id="ex" checked>排除槓桿／反向</label>
+
+<p class="res" id="res"></p>
+<div class="tw"><table>
+<thead><tr>
+<th data-k="code">代號／名稱</th><th data-k="close">收盤</th><th data-k="nav">預估淨值</th><th data-k="prem">差額</th><th data-k="pct">漲跌幅</th><th data-k="vol">成交量（張）</th><th data-k="val">成交值（億）</th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+
+<div class="notes">
+<p>資料來源：<a href="https://openapi.twse.com.tw/">臺灣證券交易所 OpenAPI</a>「上市個股日成交資訊」（STOCK_DAY_ALL），代號以 00 開頭的上市 ETF，共 <span id="cnt"></span> 檔。這頁是 <span id="dd2"></span> 收盤後的快照，不會自己更新。</p>
+<p>預估淨值與差額（折溢價）：證交所的 ETF 預估淨值資料不開放程式擷取，這份快照沒有收錄，所以先顯示「—」，不拿其他來源的數字代替。</p>
+<p>標籤依 ETF 名稱與代號字尾判斷（例如名稱有「高息」「股息」算高息、代號 L 或「正2」算槓桿、代號 R 或「反1」算反向），可能有歸類不完全的情況。</p>
+<p>漲跌幅＝漲跌價差 ÷ 前一日收盤（收盤減漲跌），紅漲綠跌。成交量以 1 張＝1,000 單位換算。當日沒有成交的 ETF 收盤顯示「—」。</p>
+<p>本頁僅供資訊參考，不構成投資建議。</p>
+</div>
+</main>
+<script>
+{
+const DATE="__DATE__";
+const RAW=__DATA__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const D=RAW.map(([code,name,sh,val,close,chg,tr])=>{
+  const t=new Set();
+  if(/高息|股息|優息|收息|入息|填息|收益/.test(name))t.add("div");
+  if(/^(主動|平衡)/.test(name))t.add("act");
+  if(/B$/.test(code)||/債/.test(name))t.add("bond");
+  if(/美國|美債|美元|S&P500|NASDAQ|納斯達克|那斯達克|道瓊|FANG|費城|北美|US/.test(name)&&!/黃金|白銀|銅|原油|石油|黃豆|日圓|布蘭特/.test(name))t.add("us");
+  if(/L$/.test(code)||/正2/.test(name))t.add("lev");
+  if(/R$/.test(code)||/反1/.test(name))t.add("inv");
+  const prev=close!=null?close-chg:null;
+  return{code,name,vol:sh/1000,val:val/1e8,close,chg,pct:prev?chg/prev*100:null,nav:null,prem:null,t};
+});
+const TAGS=[["all","全部"],["div","高息"],["act","主動式"],["bond","債券"],["us","美國"],["lev","槓桿"],["inv","反向"]];
+const DIRS=[["any","漲跌不限"],["up","只看上漲"],["dn","只看下跌"]];
+const $=id=>document.getElementById(id);
+const def={q:"",mv:"",sk:"val",sd:"d",tag:"all",dir:"any",ex:true,lim:0,p:""};
+let S={...def};
+try{const s=JSON.parse(localStorage.getItem("etfscr1")||"null");if(s)S={...def,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem("etfscr1",JSON.stringify(S))}catch(e){}};
+const nf=(x,d)=>x.toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const md=DATE.slice(5).replace("-","/");
+
+const all=D.length,up=D.filter(r=>r.close!=null&&r.chg>0).length,dn=D.filter(r=>r.close!=null&&r.chg<0).length,tv=D.reduce((a,r)=>a+r.val,0);
+const topv=[...D].sort((a,b)=>b.val-a.val)[0];
+$("dd").textContent=DATE;$("dd2").textContent=DATE;$("cnt").textContent=all;
+$("lead").textContent=`${md} 收盤：${all} 檔上市 ETF 中 ${dn} 檔下跌、${up} 檔上漲，成交值最大的是 ${topv.code} ${topv.name}（${nf(topv.val,1)} 億元）。`;
+$("stats").innerHTML=[["ETF 檔數",all,""],["上漲檔數",up,"u"],["下跌檔數",dn,"d"],["總成交值（億）",nf(tv,1),""]].map(([l,v,c])=>`<div class="stat"><span>${l}</span><b class="${c}">${v}</b></div>`).join("");
+$("tags").innerHTML=TAGS.map(([k,l])=>`<button data-t="${k}">${l}</button>`).join("");
+$("dir").innerHTML=DIRS.map(([k,l])=>`<button data-d="${k}">${l}</button>`).join("");
+
+function rows(){
+  const q=S.q.trim().toLowerCase(),mv=+S.mv||0;
+  let r=D.filter(x=>{
+    if(q&&!(x.code.toLowerCase().includes(q)||x.name.toLowerCase().includes(q)))return false;
+    if(x.vol<mv)return false;
+    if(S.tag!=="all"&&!x.t.has(S.tag))return false;
+    if(S.ex&&(x.t.has("lev")||x.t.has("inv")))return false;
+    if(S.dir==="up"&&!(x.close!=null&&x.chg>0))return false;
+    if(S.dir==="dn"&&!(x.close!=null&&x.chg<0))return false;
+    return true});
+  const k=S.sk,m=S.sd==="d"?-1:1;
+  r.sort((a,b)=>{const va=a[k],vb=b[k];if(va==null&&vb==null)return 0;if(va==null)return 1;if(vb==null)return -1;return(va<vb?-1:va>vb?1:0)*m});
+  return S.lim?r.slice(0,S.lim):r;
+}
+const cls=x=>x.close==null?"mu":x.chg>0?"up":x.chg<0?"dn":"";
+function render(){
+  $("q").value=S.q;$("mv").value=S.mv;$("sk").value=S.sk;$("sd").value=S.sd;$("ex").checked=S.ex;
+  for(const b of $("tags").children)b.classList.toggle("on",b.dataset.t===S.tag);
+  for(const b of $("dir").children)b.classList.toggle("on",b.dataset.d===S.dir);
+  for(const b of $("presets").children)b.classList.toggle("on",b.dataset.p===S.p);
+  for(const th of document.querySelectorAll("th"))th.classList.toggle("s",th.dataset.k===S.sk);
+  const r=rows(),mx=Math.max(...D.map(x=>x.val));
+  const lab={val:"成交值",vol:"成交量",pct:"漲跌幅",close:"收盤",prem:"差額"}[S.sk];
+  $("res").innerHTML=r.length?`符合 <b>${r.length}</b> 檔${S.lim?`（前 ${S.lim} 名）`:""}，依${lab}${S.sd==="d"?"由大到小":"由小到大"}排第一：<b>${esc(r[0].code)} ${esc(r[0].name)}</b>`:"沒有符合條件的 ETF，試著放寬條件。";
+  $("tb").innerHTML=r.length?r.map(x=>{const c=cls(x),s=x.chg>0?"+":"";return`<tr>
+<td><span class="c">${esc(x.code)}</span><span class="n">${esc(x.name)}</span><span class="bar" style="width:${Math.max(1,x.val/mx*100).toFixed(1)}%"></span></td>
+<td class="c ${c}">${x.close==null?"—":nf(x.close,2)}</td>
+<td class="mu">—</td><td class="mu">—</td>
+<td class="${c}">${x.pct==null?'<span class="mu">未成交</span>':`<b>${s}${nf(x.pct,2)}%</b><small>${s}${nf(x.chg,2)}</small>`}</td>
+<td>${nf(Math.round(x.vol),0)}</td>
+<td>${nf(x.val,2)}</td></tr>`}).join(""):`<tr><td colspan="7" class="empty">沒有符合條件的 ETF</td></tr>`;
+  save();
+}
+const P={
+  top:{...def,ex:false,sk:"val",sd:"d",lim:10},
+  div:{...def,tag:"div",mv:"10000",sk:"val",sd:"d"},
+  gain:{...def,ex:true,sk:"pct",sd:"d"},
+  all:{...def,ex:false}
+};
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S={...P[b.dataset.p],p:b.dataset.p};render()});
+const manual=()=>{S.p="";S.lim=0};
+$("q").addEventListener("input",e=>{S.q=e.target.value;manual();render()});
+$("mv").addEventListener("input",e=>{S.mv=e.target.value;manual();render()});
+$("sk").addEventListener("change",e=>{S.sk=e.target.value;manual();render()});
+$("sd").addEventListener("change",e=>{S.sd=e.target.value;manual();render()});
+$("ex").addEventListener("change",e=>{S.ex=e.target.checked;manual();render()});
+$("tags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.tag=b.dataset.t;if(S.tag==="lev"||S.tag==="inv")S.ex=false;manual();render()});
+$("dir").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.dir=b.dataset.d;manual();render()});
+document.querySelector("thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;
+  if(k==="nav"||k==="prem")return;
+  if(k==="code"){S.sk==="code"?S.sd=S.sd==="a"?"d":"a":(S.sk="code",S.sd="a")}
+  else if(S.sk===k)S.sd=S.sd==="d"?"a":"d";else{S.sk=k;S.sd="d"}
+  manual();render()});
+render();
+}
+</script>
+</body>
+</html>
