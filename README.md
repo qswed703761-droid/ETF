@@ -107,4 +107,7 @@ README.md
   昨晚電腦沒上傳會推「昨晚沒更新」提醒；休市日不打擾。另外提供公開唯讀的 `/api/radar-levels` 給篩選器使用。
 - `radar/`、`screener/`：雷達的歷史資料與頁面樣板（Worker 打包時用到）。
 
+- **自選**：篩選器每檔旁有 ☆，點一下加入自選（存在該瀏覽器的 localStorage，不同裝置各自一份），上方「只看自選 ★」可只看自選。
+  想讓規模不夠大的 ETF 也算罕見度，把代號加進 `radar/watchlist.json` 的 `codes`，電腦下次排程就會一起算。
+
 手動補跑：在 `D:\ETF` 執行 `node radar/local/run.mjs`（`--no-upload` 只算不傳、`--max-minutes N` 限制抓資料時間）。

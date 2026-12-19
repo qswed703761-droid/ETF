@@ -56,6 +56,8 @@
   th:hover{color:var(--accent)}
   th.l,td.l{text-align:left}
   .code{font-weight:700}
+  .star{background:none;border:0;padding:0 4px 0 0;cursor:pointer;font-size:16px;line-height:1;color:var(--muted)}
+  .star.on{color:#f5c518}
   .badge{display:inline-block;font-size:11px;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
   .badge.twse{background:#1f3a5f;color:#9ecbff}
   .badge.tpex{background:#3a2b5f;color:#d2b6ff}
@@ -103,6 +105,7 @@
         <option value="TPEx">上櫃</option>
       </select>
       <label><input type="checkbox" id="excl" checked> 排除槓桿／反向</label>
+      <label><input type="checkbox" id="watchonly"> 只看自選 ★</label>
       <button id="reset">清除條件</button>
     </div>
     <div class="row" id="tags"></div>
@@ -249,7 +252,11 @@ const SCENARIOS = [
 ];
 const TAGS = ["全部","高息","主動式","債券","美國","槓桿","反向"];
 let ALL = [], META = null, LIVE = null;
-const state = {kw:"", market:"", tag:"全部", excl:true, vol:null, size:null, yield:null,
+// 自選：存在這個瀏覽器的 localStorage（不同裝置各自一份）
+let WATCH = new Set();
+try{ WATCH = new Set(JSON.parse(localStorage.getItem("etfWatch")||"[]")); }catch(e){}
+function saveWatch(){ try{ localStorage.setItem("etfWatch", JSON.stringify([...WATCH])); }catch(e){} }
+const state = {watchOnly:false, kw:"", market:"", tag:"全部", excl:true, vol:null, size:null, yield:null,
                exp:null, premMin:null, premMax:null, sortKey:"tradeValue100M", sortDir:-1, scenario:null};
 
 function anchorDate(){
@@ -406,6 +413,7 @@ function renderStats(){
 }
 
 function pass(r){
+  if (state.watchOnly && !WATCH.has(r.code)) return false;
   if (state.kw && !(r.code.includes(state.kw) || r.name.includes(state.kw))) return false;
   if (state.market && r.market!==state.market) return false;
   if (state.tag!=="全部" && !r.categories.includes(state.tag)) return false;
@@ -438,7 +446,7 @@ async function loadRadar(){
 }
 function rareCell(r){
   const x = RADAR[r.code];
-  if (!x) return '<span class="dash" title="雷達未追蹤此檔">—</span>';
+  if (!x) return '<span class="dash" title="不在雷達計算名單（規模未達門檻且不在 radar/watchlist.json）">—</span>';
   const tip = `近 10 日回檔在自身歷史的罕見程度（資料日 ${x.latest}，Z 值 ${x.z==null?"—":Number(x.z).toFixed(2)}）`;
   return `<span class="rare l${RARE_LV[x.label]??0}" title="${tip}">${x.label}<small>${x.score}</small></span>`;
 }
@@ -474,7 +482,7 @@ function render(){
       : `<span class="dash" title="淨值日期與收盤日期不同，或無淨值資料">—</span>`;
     const freq = r.payoutFreq ? `・${r.payoutFreq}${r.payoutCount12m!=null?`（近一年 ${r.payoutCount12m} 次）`:""}` : "";
     return `<tr>
-      <td class="l"><span class="code">${r.code}</span> ${r.name}<span class="badge ${r.market==="TWSE"?"twse":"tpex"}">${r.market==="TWSE"?"上市":"上櫃"}</span>
+      <td class="l"><button class="star${WATCH.has(r.code)?" on":""}" data-code="${r.code}" title="${WATCH.has(r.code)?"移出自選":"加入自選"}">${WATCH.has(r.code)?"★":"☆"}</button><span class="code">${r.code}</span> ${r.name}<span class="badge ${r.market==="TWSE"?"twse":"tpex"}">${r.market==="TWSE"?"上市":"上櫃"}</span>
         <div class="cat">${r.categories.join("・")}${freq}</div>
         <div class="bar" style="width:${Math.max(2,(r.tradeValue100M||0)/maxTV*100)}%"></div></td>
       <td>${scoreCell(r, rankOf.get(r))}</td>
@@ -520,7 +528,7 @@ function renderHead(){
 }
 
 function syncControls(){
-  $("kw").value = state.kw; $("market").value = state.market; $("excl").checked = state.excl;
+  $("kw").value = state.kw; $("market").value = state.market; $("excl").checked = state.excl; $("watchonly").checked = state.watchOnly;
   $("f-vol").value = state.vol??""; $("f-size").value = state.size??"";
   $("f-yield").value = state.yield??""; $("f-exp").value = state.exp??"";
   $("f-prem-min").value = state.premMin??""; $("f-prem-max").value = state.premMax??"";
@@ -530,7 +538,7 @@ function syncControls(){
 }
 
 function resetState(){
-  Object.assign(state,{kw:"",market:"",tag:"全部",excl:true,vol:null,size:null,yield:null,exp:null,premMin:null,premMax:null,sortKey:"tradeValue100M",sortDir:-1,scenario:null});
+  Object.assign(state,{watchOnly:false,kw:"",market:"",tag:"全部",excl:true,vol:null,size:null,yield:null,exp:null,premMin:null,premMax:null,sortKey:"tradeValue100M",sortDir:-1,scenario:null});
 }
 
 function bind(){
@@ -552,6 +560,13 @@ function bind(){
   $("kw").oninput = e=>{ state.kw=e.target.value.trim(); render(); };
   $("market").onchange = e=>{ state.market=e.target.value; render(); };
   $("excl").onchange = e=>{ state.excl=e.target.checked; render(); };
+  $("watchonly").onchange = e=>{ state.watchOnly=e.target.checked; render(); };
+  $("tbody").onclick = e=>{
+    const b = e.target.closest(".star"); if (!b) return;
+    const c = b.dataset.code;
+    if (WATCH.has(c)) WATCH.delete(c); else WATCH.add(c);
+    saveWatch(); render();
+  };
   const bindNum = (id,key)=>{ $(id).oninput=e=>{ state[key]=numOrNull(e.target); render(); }; };
   bindNum("f-vol","vol"); bindNum("f-size","size"); bindNum("f-yield","yield");
   bindNum("f-exp","exp"); bindNum("f-prem-min","premMin"); bindNum("f-prem-max","premMax");

@@ -43,8 +43,10 @@ const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDa
 // ---------------------------------------------------------------- 名單與快取
 // 只算規模夠大的 ETF（預設 ≥ 1000 億；可用 --min-size 改），雷達原本的 14 檔一律保留
 const MIN_SIZE = +opt("--min-size", 1000);
+// 額外指定要算的 ETF（radar/watchlist.json 的 codes），不受規模門檻限制
+const WATCHLIST = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "radar", "watchlist.json"), "utf8")).codes || []; } catch { return []; } })();
 const universe = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "etfs.json"), "utf8")).etfs
-  .filter(e => /^00/.test(e.code) && ((e.fundSize100M ?? 0) >= MIN_SIZE || RADAR14.includes(e.code)))
+  .filter(e => /^00/.test(e.code) && ((e.fundSize100M ?? 0) >= MIN_SIZE || RADAR14.includes(e.code) || WATCHLIST.includes(e.code)))
   .map(e => ({ code: e.code, name: e.name, market: e.market }));
 const names = Object.fromEntries(universe.map(u => [u.code, u.name]));
 const marketOf = Object.fromEntries(universe.map(u => [u.code, u.market]));
