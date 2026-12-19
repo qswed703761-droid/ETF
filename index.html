@@ -44,6 +44,9 @@
   .score{font-weight:700;color:var(--accent);font-size:15px}
   .rank{color:var(--muted);font-weight:400;font-size:12px}
   .partial{color:#e8a33d;font-size:11px}
+  .rare{font-weight:700;white-space:nowrap}
+  .rare small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+  .rare.l1{color:#e8a33d} .rare.l2{color:#ff7a59} .rare.l3{color:#ff4d8d} .rare.l0{color:var(--muted)}
   .summary{font-size:14px;margin:6px 0 10px}
   .summary b{color:var(--accent)}
   .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
@@ -114,6 +117,7 @@
       <label>排序</label>
       <select id="sortkey">
         <option value="score">情境評分</option>
+        <option value="rare">罕見度</option>
         <option value="tradeValue100M">成交值</option>
         <option value="volumeLots">成交量</option>
         <option value="changePct">漲跌幅</option>
@@ -166,6 +170,7 @@
 const COLS = [
   {key:"code", label:"代號／名稱", left:true},
   {key:"score", label:"評分"},
+  {key:"rare", label:"罕見"},
   {key:"close", label:"收盤"},
   {key:"nav", label:"預估淨值"},
   {key:"premiumPct", label:"差額（折溢價）"},
@@ -419,6 +424,24 @@ function exDivCell(r){
   const amt = r.nextExDivAmount!=null ? `${fmt(r.nextExDivAmount,3)} 元` : "金額待公告";
   return `${r.nextExDivDate}<br><small>${amt}</small>`;
 }
+// 罕見度：來自「ETF 回檔加碼雷達」（只涵蓋雷達追蹤的 ETF），等級由 Worker 提供
+const RADAR_URL = "https://etf-tools.qswed703761.workers.dev/api/radar-levels";
+const RARE_LV = {"常見":0,"少見":1,"稀少":2,"極罕見":3};
+let RADAR = {};
+async function loadRadar(){
+  try{
+    const res = await fetch(RADAR_URL);
+    if (!res.ok) throw 0;
+    RADAR = (await res.json()).levels || {};
+  }catch(e){ RADAR = {}; }
+  for (const r of ALL){ const x = RADAR[r.code]; r._rare = x ? x.score : null; }
+}
+function rareCell(r){
+  const x = RADAR[r.code];
+  if (!x) return '<span class="dash" title="雷達未追蹤此檔">—</span>';
+  const tip = `近 10 日回檔在自身歷史的罕見程度（資料日 ${x.latest}，Z 值 ${x.z==null?"—":Number(x.z).toFixed(2)}）`;
+  return `<span class="rare l${RARE_LV[x.label]??0}" title="${tip}">${x.label}<small>${x.score}</small></span>`;
+}
 function scoreCell(r, rank){
   if (!state.scenario || r._score==null) return '<span class="dash">—</span>';
   return `<span class="rank">#${rank}</span> <span class="score">${r._score}</span>` +
@@ -429,7 +452,7 @@ function render(){
   const scenRows = applyScenario(rows);
   if (scenRows) rows = scenRows;
   const k = state.sortKey, dir = state.sortDir;
-  const val = r => k==="score" ? r._score : r[k];
+  const val = r => k==="score" ? r._score : k==="rare" ? r._rare : r[k];
   rows.sort((a,b)=>{
     const va=val(a), vb=val(b);
     if (va==null && vb==null) return 0;
@@ -455,6 +478,7 @@ function render(){
         <div class="cat">${r.categories.join("・")}${freq}</div>
         <div class="bar" style="width:${Math.max(2,(r.tradeValue100M||0)/maxTV*100)}%"></div></td>
       <td>${scoreCell(r, rankOf.get(r))}</td>
+      <td>${rareCell(r)}</td>
       <td>${fmt(r.close)}</td>
       <td>${fmt(r.nav)}</td>
       <td>${premCell}</td>
@@ -547,6 +571,7 @@ function bind(){
     return;
   }
   LIVE = await tryLiveQuotes();
+  await loadRadar();
   mergeLive();
   computeDaysToEx();
   bind(); syncControls(); renderMeta(); renderStats(); renderHead(); render();

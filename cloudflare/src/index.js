@@ -360,6 +360,13 @@ export default {
     if (env.TWSE_BASE) TWSE = env.TWSE_BASE;
     if (env.OPENAPI_BASE) OPENAPI = env.OPENAPI_BASE;
     const url = new URL(req.url);
+    // 公開唯讀：各 ETF 的雷達等級（給 ETF 篩選器網頁的「罕見」欄使用，不需 key）
+    if (url.pathname === "/api/radar-levels") {
+      const cors = { "access-control-allow-origin": "*", "cache-control": "public, max-age=300" };
+      if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors, "access-control-allow-methods": "GET" } });
+      const rs = (await env.DB.prepare("SELECT code, label, score, z, latest FROM radar").all()).results;
+      return Response.json({ levels: Object.fromEntries(rs.map(r => [r.code, { label: r.label, score: r.score, z: r.z, latest: r.latest }])) }, { headers: cors });
+    }
     if (!authed(env, url, req)) return new Response("需要 key：第一次請用 /?key=你設定的 ADMIN_KEY 開啟", { status: 401, headers: { "content-type": "text/plain; charset=utf-8" } });
     let res;
     try {
