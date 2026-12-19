@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2026-12-19 10:54:07 UTC+08:00",
+  "generatedAt": "2026-12-19 11:22:48 UTC+08:00",
   "counts": {
    "total": 375,
    "listed": 257,
@@ -43,6 +43,21 @@
     "source": "MoneyDJ ETF 總費用率排行",
     "date": "12/18",
     "coverage": 290
+   },
+   "payoutFreq": {
+    "source": "近 12 個月除息次數推估（上市：證交所 ETF e添富配息清單；上櫃：MoneyDJ 配息紀錄）",
+    "date": "2026-12-18",
+    "coverage": 375
+   },
+   "nextExDiv": {
+    "source": "證交所配息清單＋上市/上櫃除權除息預告表（金額空白＝待公告）",
+    "date": "2026-12-18",
+    "coverage": 22
+   },
+   "composition": {
+    "source": "證交所配息清單 預估收益分配組成占比（僅上市；上櫃無公開組成占比來源）",
+    "date": "2026-12-18",
+    "coverage": 117
    }
   },
   "notes": [],
@@ -71,7 +86,18 @@
    "fundSize100M": 41.75,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -95,7 +121,18 @@
    "fundSize100M": 9.47,
    "dist12m": 0.9,
    "yieldPct": 2.95,
-   "expensePct": 0.63
+   "expensePct": 0.63,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -120,7 +157,18 @@
    "fundSize100M": 1520.29,
    "dist12m": 1.12,
    "yieldPct": 4.23,
-   "expensePct": 0.14
+   "expensePct": 0.14,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -145,7 +193,18 @@
    "fundSize100M": 1055.04,
    "dist12m": 1.208,
    "yieldPct": 4.39,
-   "expensePct": 0.15
+   "expensePct": 0.15,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -170,7 +229,18 @@
    "fundSize100M": 6.1,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.15
+   "expensePct": 0.15,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -195,7 +265,18 @@
    "fundSize100M": 13.82,
    "dist12m": 1.228,
    "yieldPct": 2.83,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -220,7 +301,18 @@
    "fundSize100M": 13.75,
    "dist12m": 1.191,
    "yieldPct": 3.33,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -245,7 +337,18 @@
    "fundSize100M": 172.62,
    "dist12m": 1.175,
    "yieldPct": 4.07,
-   "expensePct": 0.19
+   "expensePct": 0.19,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -270,7 +373,18 @@
    "fundSize100M": 23.19,
    "dist12m": 1.24,
    "yieldPct": 3.41,
-   "expensePct": 0.37
+   "expensePct": 0.37,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-21",
+   "nextExDivAmount": 0.33,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -295,7 +409,18 @@
    "fundSize100M": 94.23,
    "dist12m": 1.08,
    "yieldPct": 3.34,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -319,7 +444,18 @@
    "fundSize100M": 1290.57,
    "dist12m": 1.85,
    "yieldPct": 5.73,
-   "expensePct": 0.39
+   "expensePct": 0.39,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -343,7 +479,18 @@
    "fundSize100M": 496.25,
    "dist12m": 2.084,
    "yieldPct": 6.08,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -367,7 +514,18 @@
    "fundSize100M": 439.54,
    "dist12m": 1.761,
    "yieldPct": 6.07,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -391,7 +549,18 @@
    "fundSize100M": 1001.2,
    "dist12m": 1.944,
    "yieldPct": 5.86,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -415,7 +584,18 @@
    "fundSize100M": 1270.47,
    "dist12m": 1.96,
    "yieldPct": 5.73,
-   "expensePct": 0.37
+   "expensePct": 0.37,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -439,7 +619,18 @@
    "fundSize100M": 383.93,
    "dist12m": 1.96,
    "yieldPct": 6.1,
-   "expensePct": 0.35
+   "expensePct": 0.35,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -463,7 +654,18 @@
    "fundSize100M": 22.39,
    "dist12m": 3.12,
    "yieldPct": 7.86,
-   "expensePct": 0.47
+   "expensePct": 0.47,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -487,7 +689,18 @@
    "fundSize100M": 3.87,
    "dist12m": 0.64,
    "yieldPct": 4.16,
-   "expensePct": 0.23
+   "expensePct": 0.23,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -511,7 +724,18 @@
    "fundSize100M": 851.42,
    "dist12m": 2.21,
    "yieldPct": 5.92,
-   "expensePct": 0.31
+   "expensePct": 0.31,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -535,7 +759,18 @@
    "fundSize100M": 4.91,
    "dist12m": 2.388,
    "yieldPct": 6.4,
-   "expensePct": 0.75
+   "expensePct": 0.75,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -559,7 +794,18 @@
    "fundSize100M": 910.35,
    "dist12m": 1.753,
    "yieldPct": 4.99,
-   "expensePct": 0.25
+   "expensePct": 0.25,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -583,7 +829,18 @@
    "fundSize100M": 293.97,
    "dist12m": 1.69,
    "yieldPct": 5.53,
-   "expensePct": 0.31
+   "expensePct": 0.31,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -607,7 +864,18 @@
    "fundSize100M": 51.09,
    "dist12m": 1.63,
    "yieldPct": 5.16,
-   "expensePct": 0.33
+   "expensePct": 0.33,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -631,7 +899,18 @@
    "fundSize100M": 1571.94,
    "dist12m": 1.68,
    "yieldPct": 5.42,
-   "expensePct": 0.25
+   "expensePct": 0.25,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-21",
+   "nextExDivAmount": 0.43,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -655,7 +934,18 @@
    "fundSize100M": 416.88,
    "dist12m": 1.718,
    "yieldPct": 5.39,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -679,7 +969,18 @@
    "fundSize100M": 95.21,
    "dist12m": 1.784,
    "yieldPct": 5.53,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -703,7 +1004,18 @@
    "fundSize100M": 367.09,
    "dist12m": 1.995,
    "yieldPct": 6.73,
-   "expensePct": 0.34
+   "expensePct": 0.34,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -727,7 +1039,18 @@
    "fundSize100M": 2.8,
    "dist12m": 2.4,
    "yieldPct": 4.72,
-   "expensePct": 0.76
+   "expensePct": 0.76,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -751,7 +1074,18 @@
    "fundSize100M": 25.61,
    "dist12m": 2.52,
    "yieldPct": 4.67,
-   "expensePct": 0.59
+   "expensePct": 0.59,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -775,7 +1109,18 @@
    "fundSize100M": 224.69,
    "dist12m": 2.84,
    "yieldPct": 5.53,
-   "expensePct": 0.35
+   "expensePct": 0.35,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -799,7 +1144,18 @@
    "fundSize100M": 915.28,
    "dist12m": 1.73,
    "yieldPct": 5.14,
-   "expensePct": 0.26
+   "expensePct": 0.26,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -824,7 +1180,18 @@
    "fundSize100M": 423.99,
    "dist12m": 1.283,
    "yieldPct": 4.67,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -849,7 +1216,18 @@
    "fundSize100M": 379.4,
    "dist12m": 3.41,
    "yieldPct": 6.96,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -873,7 +1251,18 @@
    "fundSize100M": 1096.65,
    "dist12m": 1.669,
    "yieldPct": 5.06,
-   "expensePct": 0.31
+   "expensePct": 0.31,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -897,7 +1286,18 @@
    "fundSize100M": 893.97,
    "dist12m": 1.73,
    "yieldPct": 4.91,
-   "expensePct": 0.29
+   "expensePct": 0.29,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -921,7 +1321,18 @@
    "fundSize100M": 685.1,
    "dist12m": 1.665,
    "yieldPct": 5.25,
-   "expensePct": 0.25
+   "expensePct": 0.25,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -945,7 +1356,18 @@
    "fundSize100M": 512.8,
    "dist12m": 1.693,
    "yieldPct": 5.06,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -970,7 +1392,18 @@
    "fundSize100M": 340.24,
    "dist12m": 1.359,
    "yieldPct": 4.91,
-   "expensePct": 0.14
+   "expensePct": 0.14,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -994,7 +1427,18 @@
    "fundSize100M": 90.81,
    "dist12m": 1.95,
    "yieldPct": 5.26,
-   "expensePct": 0.39
+   "expensePct": 0.39,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1018,7 +1462,18 @@
    "fundSize100M": 2.41,
    "dist12m": 2.1,
    "yieldPct": 7.83,
-   "expensePct": 0.8
+   "expensePct": 0.8,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1042,7 +1497,18 @@
    "fundSize100M": 6.1,
    "dist12m": 2.0,
    "yieldPct": 6.69,
-   "expensePct": 0.6
+   "expensePct": 0.6,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1066,7 +1532,18 @@
    "fundSize100M": 366.43,
    "dist12m": 1.819,
    "yieldPct": 5.27,
-   "expensePct": 0.29
+   "expensePct": 0.29,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1090,7 +1567,18 @@
    "fundSize100M": 5.99,
    "dist12m": 1.52,
    "yieldPct": null,
-   "expensePct": 0.47
+   "expensePct": 0.47,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1114,7 +1602,18 @@
    "fundSize100M": 3.67,
    "dist12m": 1.64,
    "yieldPct": 5.05,
-   "expensePct": 0.53
+   "expensePct": 0.53,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-21",
+   "nextExDivAmount": 0.41,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1138,7 +1637,18 @@
    "fundSize100M": 6.75,
    "dist12m": 1.48,
    "yieldPct": 4.98,
-   "expensePct": 0.48
+   "expensePct": 0.48,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1162,7 +1672,18 @@
    "fundSize100M": 232.77,
    "dist12m": 2.59,
    "yieldPct": 5.52,
-   "expensePct": 0.31
+   "expensePct": 0.31,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1186,7 +1707,18 @@
    "fundSize100M": 163.02,
    "dist12m": 2.44,
    "yieldPct": 4.18,
-   "expensePct": 0.37
+   "expensePct": 0.37,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1210,7 +1742,18 @@
    "fundSize100M": 727.19,
    "dist12m": 1.786,
    "yieldPct": 5.78,
-   "expensePct": 0.27
+   "expensePct": 0.27,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1235,7 +1778,18 @@
    "fundSize100M": 378.89,
    "dist12m": 1.235,
    "yieldPct": 4.64,
-   "expensePct": 0.11
+   "expensePct": 0.11,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1259,7 +1813,18 @@
    "fundSize100M": 7.15,
    "dist12m": 1.8,
    "yieldPct": 6.17,
-   "expensePct": 0.61
+   "expensePct": 0.61,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1283,7 +1848,18 @@
    "fundSize100M": 6.14,
    "dist12m": 1.579,
    "yieldPct": 4.7,
-   "expensePct": 0.46
+   "expensePct": 0.46,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1307,7 +1883,18 @@
    "fundSize100M": 188.57,
    "dist12m": 1.531,
    "yieldPct": 5.41,
-   "expensePct": 0.29
+   "expensePct": 0.29,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-23",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1331,7 +1918,18 @@
    "fundSize100M": 17.38,
    "dist12m": 1.475,
    "yieldPct": 5.06,
-   "expensePct": 0.63
+   "expensePct": 0.63,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1355,7 +1953,18 @@
    "fundSize100M": 19.56,
    "dist12m": 1.37,
    "yieldPct": 4.92,
-   "expensePct": 0.63
+   "expensePct": 0.63,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1379,7 +1988,18 @@
    "fundSize100M": 6.42,
    "dist12m": 2.85,
    "yieldPct": 9.72,
-   "expensePct": 0.14
+   "expensePct": 0.14,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1403,7 +2023,18 @@
    "fundSize100M": 75.71,
    "dist12m": 1.56,
    "yieldPct": 5.07,
-   "expensePct": 0.08
+   "expensePct": 0.08,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1427,7 +2058,18 @@
    "fundSize100M": 77.51,
    "dist12m": 1.607,
    "yieldPct": 4.91,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1451,7 +2093,18 @@
    "fundSize100M": 26.49,
    "dist12m": 1.814,
    "yieldPct": 5.1,
-   "expensePct": 0.64
+   "expensePct": 0.64,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1475,7 +2128,18 @@
    "fundSize100M": 45.53,
    "dist12m": 1.49,
    "yieldPct": 4.47,
-   "expensePct": 0.49
+   "expensePct": 0.49,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1499,7 +2163,18 @@
    "fundSize100M": 186.96,
    "dist12m": 1.32,
    "yieldPct": 3.41,
-   "expensePct": 0.41
+   "expensePct": 0.41,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1524,7 +2199,18 @@
    "fundSize100M": 48.17,
    "dist12m": 1.388,
    "yieldPct": 5.14,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1548,7 +2234,18 @@
    "fundSize100M": 1.48,
    "dist12m": 1.34,
    "yieldPct": 3.43,
-   "expensePct": 0.26
+   "expensePct": 0.26,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-23",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1572,7 +2269,18 @@
    "fundSize100M": 110.36,
    "dist12m": 1.015,
    "yieldPct": 4.39,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-23",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1596,7 +2304,18 @@
    "fundSize100M": 40.03,
    "dist12m": 2.8,
    "yieldPct": 8.07,
-   "expensePct": 0.55
+   "expensePct": 0.55,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1621,7 +2340,18 @@
    "fundSize100M": 12.7,
    "dist12m": 2.318,
    "yieldPct": 5.49,
-   "expensePct": 0.25
+   "expensePct": 0.25,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1645,7 +2375,18 @@
    "fundSize100M": 1.04,
    "dist12m": 1.68,
    "yieldPct": 4.29,
-   "expensePct": 0.41
+   "expensePct": 0.41,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1669,7 +2410,18 @@
    "fundSize100M": 287.56,
    "dist12m": 1.71,
    "yieldPct": 5.6,
-   "expensePct": 0.4
+   "expensePct": 0.4,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1693,7 +2445,18 @@
    "fundSize100M": 158.53,
    "dist12m": 1.6,
    "yieldPct": 5.23,
-   "expensePct": 0.37
+   "expensePct": 0.37,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1718,7 +2481,18 @@
    "fundSize100M": 49.06,
    "dist12m": 2.24,
    "yieldPct": 4.67,
-   "expensePct": 0.18
+   "expensePct": 0.18,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1742,7 +2516,18 @@
    "fundSize100M": 167.19,
    "dist12m": 1.6,
    "yieldPct": 5.41,
-   "expensePct": 0.07
+   "expensePct": 0.07,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1766,7 +2551,18 @@
    "fundSize100M": 154.31,
    "dist12m": 1.5,
    "yieldPct": null,
-   "expensePct": 0.33
+   "expensePct": 0.33,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1790,7 +2586,18 @@
    "fundSize100M": 48.05,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.45
+   "expensePct": 1.45,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1814,7 +2621,18 @@
    "fundSize100M": 21.51,
    "dist12m": 1.44,
    "yieldPct": 5.1,
-   "expensePct": 0.52
+   "expensePct": 0.52,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1838,7 +2656,18 @@
    "fundSize100M": 2.09,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.93
+   "expensePct": 0.93,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1862,7 +2691,18 @@
    "fundSize100M": 63.15,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.89
+   "expensePct": 0.89,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1886,7 +2726,18 @@
    "fundSize100M": 216.34,
    "dist12m": 4.813,
    "yieldPct": 18.66,
-   "expensePct": 0.55
+   "expensePct": 0.55,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1910,7 +2761,18 @@
    "fundSize100M": 5.56,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1934,7 +2796,18 @@
    "fundSize100M": 12.1,
    "dist12m": 3.25,
    "yieldPct": 14.6,
-   "expensePct": 0.81
+   "expensePct": 0.81,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1959,7 +2832,18 @@
    "fundSize100M": 291.51,
    "dist12m": 0.565,
    "yieldPct": 4.21,
-   "expensePct": 0.13
+   "expensePct": 0.13,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -1983,7 +2867,18 @@
    "fundSize100M": 1060.85,
    "dist12m": 0.871,
    "yieldPct": 5.54,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2007,7 +2902,18 @@
    "fundSize100M": 2310.0,
    "dist12m": 0.864,
    "yieldPct": 6.05,
-   "expensePct": 0.26
+   "expensePct": 0.26,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2031,7 +2937,18 @@
    "fundSize100M": 286.12,
    "dist12m": 0.735,
    "yieldPct": 5.27,
-   "expensePct": 0.06
+   "expensePct": 0.06,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2056,7 +2973,18 @@
    "fundSize100M": 397.34,
    "dist12m": 0.514,
    "yieldPct": 5.59,
-   "expensePct": 0.28
+   "expensePct": 0.28,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2080,7 +3008,18 @@
    "fundSize100M": 576.82,
    "dist12m": 0.766,
    "yieldPct": 5.51,
-   "expensePct": 0.31
+   "expensePct": 0.31,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2104,7 +3043,18 @@
    "fundSize100M": 71.1,
    "dist12m": 1.1,
    "yieldPct": 7.52,
-   "expensePct": 0.7
+   "expensePct": 0.7,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2128,7 +3078,18 @@
    "fundSize100M": 23.49,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2152,7 +3113,18 @@
    "fundSize100M": 10.67,
    "dist12m": 0.51,
    "yieldPct": 5.62,
-   "expensePct": 0.55
+   "expensePct": 0.55,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2026-12-23",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2177,7 +3149,18 @@
    "fundSize100M": 44.16,
    "dist12m": 0.57,
    "yieldPct": 6.28,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2201,7 +3184,18 @@
    "fundSize100M": 15.81,
    "dist12m": 0.813,
    "yieldPct": 6.0,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2227,7 +3221,18 @@
    "fundSize100M": 15.46,
    "dist12m": 0.396,
    "yieldPct": 4.33,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2026-12-21",
+   "nextExDivAmount": 0.033,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2252,7 +3257,18 @@
    "fundSize100M": 74.38,
    "dist12m": 0.516,
    "yieldPct": 5.68,
-   "expensePct": 0.27
+   "expensePct": 0.27,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2026-12-21",
+   "nextExDivAmount": 0.043,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2277,7 +3293,18 @@
    "fundSize100M": 8.64,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2301,7 +3328,18 @@
    "fundSize100M": 33.46,
    "dist12m": 0.594,
    "yieldPct": 6.58,
-   "expensePct": 0.09
+   "expensePct": 0.09,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2325,7 +3363,18 @@
    "fundSize100M": 1.47,
    "dist12m": 0.4,
    "yieldPct": 3.12,
-   "expensePct": 0.74
+   "expensePct": 0.74,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2349,7 +3398,18 @@
    "fundSize100M": 1.36,
    "dist12m": 0.6,
    "yieldPct": 4.04,
-   "expensePct": 0.25
+   "expensePct": 0.25,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2373,7 +3433,18 @@
    "fundSize100M": 4.32,
    "dist12m": 0.564,
    "yieldPct": 6.16,
-   "expensePct": 0.12
+   "expensePct": 0.12,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2397,7 +3468,18 @@
    "fundSize100M": 18.99,
    "dist12m": 1.368,
    "yieldPct": 7.02,
-   "expensePct": 0.35
+   "expensePct": 0.35,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2421,7 +3503,18 @@
    "fundSize100M": 8.63,
    "dist12m": 0.345,
    "yieldPct": 3.12,
-   "expensePct": 0.62
+   "expensePct": 0.62,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2445,7 +3538,18 @@
    "fundSize100M": 17.07,
    "dist12m": 0.085,
    "yieldPct": 0.77,
-   "expensePct": 0.1
+   "expensePct": 0.1,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2469,7 +3573,18 @@
    "fundSize100M": 43.64,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2493,7 +3608,18 @@
    "fundSize100M": 133.07,
    "dist12m": 0.754,
    "yieldPct": 8.47,
-   "expensePct": 0.4
+   "expensePct": 0.4,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2518,7 +3644,18 @@
    "fundSize100M": 46.69,
    "dist12m": 0.872,
    "yieldPct": 8.68,
-   "expensePct": 0.29
+   "expensePct": 0.29,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2542,7 +3679,18 @@
    "fundSize100M": 5.4,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2566,7 +3714,18 @@
    "fundSize100M": 32.91,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2590,7 +3749,18 @@
    "fundSize100M": 9.96,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2614,7 +3784,18 @@
    "fundSize100M": 2.4,
    "dist12m": 0.534,
    "yieldPct": null,
-   "expensePct": 0.45
+   "expensePct": 0.45,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2638,7 +3819,18 @@
    "fundSize100M": 3.14,
    "dist12m": 0.86,
    "yieldPct": 5.55,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2662,7 +3854,18 @@
    "fundSize100M": 15.69,
    "dist12m": 1.082,
    "yieldPct": 6.79,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2686,7 +3889,18 @@
    "fundSize100M": 11.05,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 7,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2711,7 +3925,18 @@
    "fundSize100M": 19.45,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 7,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2735,7 +3960,18 @@
    "fundSize100M": 10.85,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2761,7 +3997,18 @@
    "fundSize100M": 6.31,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2785,7 +4032,18 @@
    "fundSize100M": 28.1,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 8,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2810,7 +4068,18 @@
    "fundSize100M": 10.38,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 6,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2834,7 +4103,18 @@
    "fundSize100M": 10.77,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 3,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-23",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2859,7 +4139,18 @@
    "fundSize100M": 3.12,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2883,7 +4174,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TPEx",
@@ -2908,7 +4210,18 @@
    "fundSize100M": 61.68,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 3,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -2933,7 +4246,18 @@
    "fundSize100M": 305.08,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 6,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2027-01-07",
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-08",
+   "compDividendPct": 81.67,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 18.33,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 18.33
   },
   {
    "market": "TWSE",
@@ -2957,7 +4281,18 @@
    "fundSize100M": 43.12,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 5,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-14",
+   "compDividendPct": 0.75,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -2982,7 +4317,18 @@
    "fundSize100M": 48.67,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3006,7 +4352,18 @@
    "fundSize100M": 1252.76,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3030,7 +4387,18 @@
    "fundSize100M": 35.6,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 86.67,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -3054,7 +4422,18 @@
    "fundSize100M": 204.11,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3078,7 +4457,18 @@
    "fundSize100M": 1855.76,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 5,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3102,7 +4492,18 @@
    "fundSize100M": 203.79,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3127,7 +4528,18 @@
    "fundSize100M": 12.83,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-21",
+   "compDividendPct": 99.2,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.8,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -3151,7 +4563,18 @@
    "fundSize100M": 101.71,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3175,7 +4598,18 @@
    "fundSize100M": 19.22,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3199,7 +4633,18 @@
    "fundSize100M": 70.97,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3223,7 +4668,18 @@
    "fundSize100M": 13.9,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3247,7 +4703,18 @@
    "fundSize100M": 114.27,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3271,7 +4738,18 @@
    "fundSize100M": 68.37,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3295,7 +4773,18 @@
    "fundSize100M": 85.74,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3319,7 +4808,18 @@
    "fundSize100M": 2.74,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3343,7 +4843,18 @@
    "fundSize100M": 6.75,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3367,7 +4878,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3391,7 +4913,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3416,7 +4949,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3440,7 +4984,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3464,7 +5019,18 @@
    "fundSize100M": 25830.55,
    "dist12m": 1.6,
    "yieldPct": 1.78,
-   "expensePct": 0.22
+   "expensePct": 0.22,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-21",
+   "compDividendPct": 26.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 74.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 74.0
   },
   {
    "market": "TWSE",
@@ -3488,7 +5054,18 @@
    "fundSize100M": 31.23,
    "dist12m": 4.5,
    "yieldPct": 3.93,
-   "expensePct": 0.7
+   "expensePct": 0.7,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-20",
+   "compDividendPct": 18.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 82.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 82.0
   },
   {
    "market": "TWSE",
@@ -3512,7 +5089,18 @@
    "fundSize100M": 1533.96,
    "dist12m": 1.199,
    "yieldPct": 2.28,
-   "expensePct": 0.22
+   "expensePct": 0.22,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-04-20",
+   "compDividendPct": 19.85,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 80.15,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 80.15
   },
   {
    "market": "TWSE",
@@ -3536,7 +5124,18 @@
    "fundSize100M": 48.61,
    "dist12m": 0.375,
    "yieldPct": 1.52,
-   "expensePct": 0.55
+   "expensePct": 0.55,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2025-11-21",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -3560,7 +5159,18 @@
    "fundSize100M": 49.53,
    "dist12m": 2.7,
    "yieldPct": 7.05,
-   "expensePct": 0.56
+   "expensePct": 0.56,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-20",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -3584,7 +5194,18 @@
    "fundSize100M": 7599.71,
    "dist12m": 4.936,
    "yieldPct": 10.98,
-   "expensePct": 0.57
+   "expensePct": 0.57,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-22",
+   "compDividendPct": 17.97,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 82.03,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 82.03
   },
   {
    "market": "TWSE",
@@ -3608,7 +5229,18 @@
    "fundSize100M": 4.41,
    "dist12m": 1.685,
    "yieldPct": 0.63,
-   "expensePct": 0.31
+   "expensePct": 0.31,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3632,7 +5264,18 @@
    "fundSize100M": 20.74,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.4
+   "expensePct": 0.4,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3656,7 +5299,18 @@
    "fundSize100M": 17.93,
    "dist12m": 3.05,
    "yieldPct": 1.87,
-   "expensePct": 0.45
+   "expensePct": 0.45,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-21",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -3680,7 +5334,18 @@
    "fundSize100M": 3.11,
    "dist12m": 3.259,
    "yieldPct": 1.69,
-   "expensePct": 0.71
+   "expensePct": 0.71,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2025-10-23",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -3704,7 +5369,18 @@
    "fundSize100M": 37.68,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.1
+   "expensePct": 1.1,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3728,7 +5404,18 @@
    "fundSize100M": 9.92,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.08
+   "expensePct": 1.08,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3752,7 +5439,18 @@
    "fundSize100M": 6.65,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.41
+   "expensePct": 1.41,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3776,7 +5474,18 @@
    "fundSize100M": 4301.44,
    "dist12m": 8.63,
    "yieldPct": 4.26,
-   "expensePct": 0.23
+   "expensePct": 0.23,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -3800,7 +5509,18 @@
    "fundSize100M": 37.68,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.1
+   "expensePct": 1.1,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3824,7 +5544,18 @@
    "fundSize100M": 3102.85,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.16
+   "expensePct": 1.16,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3848,7 +5579,18 @@
    "fundSize100M": 225.92,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.11
+   "expensePct": 1.11,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3872,7 +5614,18 @@
    "fundSize100M": 54.73,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.75
+   "expensePct": 1.75,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3896,7 +5649,18 @@
    "fundSize100M": 1.46,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.91
+   "expensePct": 1.91,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3920,7 +5684,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3944,7 +5719,18 @@
    "fundSize100M": 25.57,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.53
+   "expensePct": 1.53,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3968,7 +5754,18 @@
    "fundSize100M": 25.57,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.53
+   "expensePct": 1.53,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -3992,7 +5789,18 @@
    "fundSize100M": 138.73,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.83
+   "expensePct": 1.83,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4016,7 +5824,18 @@
    "fundSize100M": 1.5,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.67
+   "expensePct": 1.67,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4040,7 +5859,18 @@
    "fundSize100M": 13.83,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.01
+   "expensePct": 1.01,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4064,7 +5894,18 @@
    "fundSize100M": 6.2,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.18
+   "expensePct": 1.18,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4088,7 +5929,18 @@
    "fundSize100M": 2.87,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.3
+   "expensePct": 1.3,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4112,7 +5964,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4136,7 +5999,18 @@
    "fundSize100M": 11.3,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.07
+   "expensePct": 1.07,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4160,7 +6034,18 @@
    "fundSize100M": 11.3,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.07
+   "expensePct": 1.07,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4184,7 +6069,18 @@
    "fundSize100M": 25.35,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.76
+   "expensePct": 0.76,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4208,7 +6104,18 @@
    "fundSize100M": 490.58,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.36
+   "expensePct": 0.36,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4233,7 +6140,18 @@
    "fundSize100M": 6.26,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.22
+   "expensePct": 1.22,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4258,7 +6176,18 @@
    "fundSize100M": 5.15,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.31
+   "expensePct": 1.31,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4282,7 +6211,18 @@
    "fundSize100M": 14.0,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.33
+   "expensePct": 1.33,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4306,7 +6246,18 @@
    "fundSize100M": 1.85,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.52
+   "expensePct": 1.52,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4330,7 +6281,18 @@
    "fundSize100M": 19.95,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.23
+   "expensePct": 1.23,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4354,7 +6316,18 @@
    "fundSize100M": 5.3,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.5
+   "expensePct": 1.5,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4378,7 +6351,18 @@
    "fundSize100M": 1.17,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 2.01
+   "expensePct": 2.01,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4402,7 +6386,18 @@
    "fundSize100M": 17.82,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 2.0
+   "expensePct": 2.0,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4426,7 +6421,18 @@
    "fundSize100M": 1.32,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.87
+   "expensePct": 1.87,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4450,7 +6456,18 @@
    "fundSize100M": 5.09,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.3
+   "expensePct": 1.3,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4474,7 +6491,18 @@
    "fundSize100M": 5.09,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.3
+   "expensePct": 1.3,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4498,7 +6526,18 @@
    "fundSize100M": 3.14,
    "dist12m": 0.36,
    "yieldPct": 0.81,
-   "expensePct": 0.96
+   "expensePct": 0.96,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4522,7 +6561,18 @@
    "fundSize100M": 18.28,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.6
+   "expensePct": 0.6,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4546,7 +6596,18 @@
    "fundSize100M": 1180.07,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.54
+   "expensePct": 0.54,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4570,7 +6631,18 @@
    "fundSize100M": 142.88,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.93
+   "expensePct": 0.93,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4594,7 +6666,18 @@
    "fundSize100M": 11.52,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.98
+   "expensePct": 0.98,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4618,7 +6701,18 @@
    "fundSize100M": 32.22,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.98
+   "expensePct": 0.98,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4642,7 +6736,18 @@
    "fundSize100M": 1.2,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.64
+   "expensePct": 1.64,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4666,7 +6771,18 @@
    "fundSize100M": 4.93,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.3
+   "expensePct": 1.3,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4690,7 +6806,18 @@
    "fundSize100M": 4.93,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.3
+   "expensePct": 1.3,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4715,7 +6842,18 @@
    "fundSize100M": 9.9,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.2
+   "expensePct": 1.2,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4740,7 +6878,18 @@
    "fundSize100M": 149.16,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.02
+   "expensePct": 1.02,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4765,7 +6914,18 @@
    "fundSize100M": 12.17,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.05
+   "expensePct": 1.05,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4790,7 +6950,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4815,7 +6986,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4839,7 +7021,18 @@
    "fundSize100M": 303.6,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.75
+   "expensePct": 0.75,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4863,7 +7056,18 @@
    "fundSize100M": 10.32,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.74
+   "expensePct": 0.74,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4887,7 +7091,18 @@
    "fundSize100M": 5.66,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.49
+   "expensePct": 1.49,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4913,7 +7128,18 @@
    "fundSize100M": 73.7,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.05
+   "expensePct": 1.05,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4939,7 +7165,18 @@
    "fundSize100M": 1.68,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.55
+   "expensePct": 1.55,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4963,7 +7200,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -4987,7 +7235,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5011,7 +7270,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5035,7 +7305,18 @@
    "fundSize100M": 1043.67,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.48
+   "expensePct": 0.48,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5059,7 +7340,18 @@
    "fundSize100M": 2.55,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.65
+   "expensePct": 0.65,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5085,7 +7377,18 @@
    "fundSize100M": 29.5,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.05
+   "expensePct": 1.05,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5111,7 +7414,18 @@
    "fundSize100M": 1.6,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.27
+   "expensePct": 1.27,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5135,7 +7449,18 @@
    "fundSize100M": 58.78,
    "dist12m": 6.64,
    "yieldPct": 10.86,
-   "expensePct": 0.46
+   "expensePct": 0.46,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -5159,7 +7484,18 @@
    "fundSize100M": 508.45,
    "dist12m": 3.641,
    "yieldPct": 4.75,
-   "expensePct": 0.23
+   "expensePct": 0.23,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -5183,7 +7519,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5207,7 +7554,18 @@
    "fundSize100M": 4.72,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.69
+   "expensePct": 0.69,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5231,7 +7589,18 @@
    "fundSize100M": 67.46,
    "dist12m": 2.3,
    "yieldPct": 6.03,
-   "expensePct": 0.6
+   "expensePct": 0.6,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-08-18",
+   "compDividendPct": 9.37,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 90.63,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 90.63
   },
   {
    "market": "TWSE",
@@ -5256,7 +7625,18 @@
    "fundSize100M": 1.74,
    "dist12m": 1.33,
    "yieldPct": 5.32,
-   "expensePct": 2.48
+   "expensePct": 2.48,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-16",
+   "compDividendPct": 4.41,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 95.59,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 95.59
   },
   {
    "market": "TWSE",
@@ -5280,7 +7660,18 @@
    "fundSize100M": 1.62,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.44
+   "expensePct": 0.44,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5305,7 +7696,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5330,7 +7732,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5355,7 +7768,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5379,7 +7803,18 @@
    "fundSize100M": 5.55,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.03
+   "expensePct": 1.03,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5403,7 +7838,18 @@
    "fundSize100M": 34.18,
    "dist12m": 1.39,
    "yieldPct": 7.46,
-   "expensePct": 0.46
+   "expensePct": 0.46,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -5427,7 +7873,18 @@
    "fundSize100M": 135.2,
    "dist12m": 0.8,
    "yieldPct": 5.27,
-   "expensePct": 0.5
+   "expensePct": 0.5,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -5451,7 +7908,18 @@
    "fundSize100M": 422.95,
    "dist12m": 0.82,
    "yieldPct": 12.75,
-   "expensePct": 3.77
+   "expensePct": 3.77,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-17",
+   "compDividendPct": 98.24,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 1.76,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 1.76
   },
   {
    "market": "TWSE",
@@ -5475,7 +7943,18 @@
    "fundSize100M": 1012.9,
    "dist12m": 4.28,
    "yieldPct": 7.24,
-   "expensePct": 0.72
+   "expensePct": 0.72,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-21",
+   "nextExDivAmount": 1.25,
+   "compExDivDate": "2026-09-21",
+   "compDividendPct": 20.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 80.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 80.0
   },
   {
    "market": "TWSE",
@@ -5499,7 +7978,18 @@
    "fundSize100M": 3.88,
    "dist12m": 0.492,
    "yieldPct": 2.19,
-   "expensePct": 1.16
+   "expensePct": 1.16,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -5523,7 +8013,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5547,7 +8048,18 @@
    "fundSize100M": 16.08,
    "dist12m": 0.564,
    "yieldPct": 4.15,
-   "expensePct": 0.91
+   "expensePct": 0.91,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -5571,7 +8083,18 @@
    "fundSize100M": 21.6,
    "dist12m": 4.656,
    "yieldPct": 9.51,
-   "expensePct": 0.59
+   "expensePct": 0.59,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-18",
+   "compDividendPct": 9.83,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 90.0,
+   "compOtherPct": 0.17,
+   "compTaxSharePct": 90.0
   },
   {
    "market": "TWSE",
@@ -5595,7 +8118,18 @@
    "fundSize100M": 18.1,
    "dist12m": 1.33,
    "yieldPct": 5.11,
-   "expensePct": 0.73
+   "expensePct": 0.73,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -5619,7 +8153,18 @@
    "fundSize100M": 18.1,
    "dist12m": 4.79,
    "yieldPct": 5.74,
-   "expensePct": 0.99
+   "expensePct": 0.99,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-18",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -5643,7 +8188,18 @@
    "fundSize100M": 33.56,
    "dist12m": 2.065,
    "yieldPct": 3.94,
-   "expensePct": 2.02
+   "expensePct": 2.02,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 10.02,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 89.98,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 89.98
   },
   {
    "market": "TWSE",
@@ -5667,7 +8223,18 @@
    "fundSize100M": 91.56,
    "dist12m": 4.0,
    "yieldPct": 4.9,
-   "expensePct": 0.66
+   "expensePct": 0.66,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-16",
+   "compDividendPct": 1.67,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 98.33,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 98.33
   },
   {
    "market": "TWSE",
@@ -5691,7 +8258,18 @@
    "fundSize100M": 2.06,
    "dist12m": 0.55,
    "yieldPct": 1.89,
-   "expensePct": 1.76
+   "expensePct": 1.76,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-16",
+   "compDividendPct": 92.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 8.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 8.0
   },
   {
    "market": "TWSE",
@@ -5715,7 +8293,18 @@
    "fundSize100M": 8.78,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.57
+   "expensePct": 1.57,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5739,7 +8328,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5763,7 +8363,18 @@
    "fundSize100M": 6.41,
    "dist12m": 0.9,
    "yieldPct": 3.62,
-   "expensePct": 0.89
+   "expensePct": 0.89,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2025-10-23",
+   "compDividendPct": 49.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 51.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 51.0
   },
   {
    "market": "TWSE",
@@ -5787,7 +8398,18 @@
    "fundSize100M": 51.36,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.14
+   "expensePct": 1.14,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5811,7 +8433,18 @@
    "fundSize100M": 56.47,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.25
+   "expensePct": 1.25,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5835,7 +8468,18 @@
    "fundSize100M": 352.48,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.12
+   "expensePct": 1.12,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5859,7 +8503,18 @@
    "fundSize100M": 44.6,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.21
+   "expensePct": 1.21,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5883,7 +8538,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -5907,7 +8573,18 @@
    "fundSize100M": 57.04,
    "dist12m": 6.0,
    "yieldPct": 10.28,
-   "expensePct": 0.47
+   "expensePct": 0.47,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-09-16",
+   "compDividendPct": 1.67,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 98.33,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 98.33
   },
   {
    "market": "TWSE",
@@ -5931,7 +8608,18 @@
    "fundSize100M": 2.12,
    "dist12m": 0.84,
    "yieldPct": 5.77,
-   "expensePct": 1.05
+   "expensePct": 1.05,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-20",
+   "compDividendPct": 99.05,
+   "compInterestPct": 0.95,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -5955,7 +8643,18 @@
    "fundSize100M": 73.04,
    "dist12m": 1.4,
    "yieldPct": 4.46,
-   "expensePct": 0.12
+   "expensePct": 0.12,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -5979,7 +8678,18 @@
    "fundSize100M": 1.88,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.66
+   "expensePct": 1.66,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6003,7 +8713,18 @@
    "fundSize100M": 730.94,
    "dist12m": 9.0,
    "yieldPct": 12.53,
-   "expensePct": 0.58
+   "expensePct": 0.58,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-01-20",
+   "compDividendPct": 0.56,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 99.44,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 99.44
   },
   {
    "market": "TWSE",
@@ -6027,7 +8748,18 @@
    "fundSize100M": 338.94,
    "dist12m": 3.5,
    "yieldPct": 4.66,
-   "expensePct": 0.43
+   "expensePct": 0.43,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-20",
+   "compDividendPct": 20.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 80.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 80.0
   },
   {
    "market": "TWSE",
@@ -6051,7 +8783,18 @@
    "fundSize100M": 3.47,
    "dist12m": 2.5,
    "yieldPct": 3.9,
-   "expensePct": 0.48
+   "expensePct": 0.48,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6076,7 +8819,18 @@
    "fundSize100M": 1.72,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.39
+   "expensePct": 1.39,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6100,7 +8854,18 @@
    "fundSize100M": 50.34,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.22
+   "expensePct": 1.22,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6124,7 +8889,18 @@
    "fundSize100M": 173.08,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.16
+   "expensePct": 0.16,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6148,7 +8924,18 @@
    "fundSize100M": 12.65,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.57
+   "expensePct": 1.57,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6172,7 +8959,18 @@
    "fundSize100M": 67.96,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.22
+   "expensePct": 1.22,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6196,7 +8994,18 @@
    "fundSize100M": 6085.22,
    "dist12m": 3.34,
    "yieldPct": 12.08,
-   "expensePct": 0.53
+   "expensePct": 0.53,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 8.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 92.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 92.0
   },
   {
    "market": "TWSE",
@@ -6220,7 +9029,18 @@
    "fundSize100M": 1342.91,
    "dist12m": 5.95,
    "yieldPct": 15.64,
-   "expensePct": 0.55
+   "expensePct": 0.55,
+   "payoutCount12m": 3,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 7.4,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 92.6,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 92.6
   },
   {
    "market": "TWSE",
@@ -6244,7 +9064,18 @@
    "fundSize100M": 270.78,
    "dist12m": 1.0,
    "yieldPct": 6.5,
-   "expensePct": 0.93
+   "expensePct": 0.93,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-16",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -6268,7 +9099,18 @@
    "fundSize100M": 95.44,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.34
+   "expensePct": 1.34,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6292,7 +9134,18 @@
    "fundSize100M": 675.66,
    "dist12m": 5.1,
    "yieldPct": 18.55,
-   "expensePct": 0.62
+   "expensePct": 0.62,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 5.81,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 94.19,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 94.19
   },
   {
    "market": "TWSE",
@@ -6316,7 +9169,18 @@
    "fundSize100M": 127.06,
    "dist12m": 6.46,
    "yieldPct": 22.46,
-   "expensePct": 0.64
+   "expensePct": 0.64,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6340,7 +9204,18 @@
    "fundSize100M": 137.69,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.35
+   "expensePct": 1.35,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6364,7 +9239,18 @@
    "fundSize100M": 62.24,
    "dist12m": 4.05,
    "yieldPct": 11.38,
-   "expensePct": 0.71
+   "expensePct": 0.71,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 3.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 97.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 97.0
   },
   {
    "market": "TWSE",
@@ -6388,7 +9274,18 @@
    "fundSize100M": 63.06,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.22
+   "expensePct": 1.22,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6412,7 +9309,18 @@
    "fundSize100M": 122.56,
    "dist12m": 3.7,
    "yieldPct": 16.96,
-   "expensePct": 0.64
+   "expensePct": 0.64,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 9.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 91.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 91.0
   },
   {
    "market": "TWSE",
@@ -6436,7 +9344,18 @@
    "fundSize100M": 16.44,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.33
+   "expensePct": 1.33,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6460,7 +9379,18 @@
    "fundSize100M": 11.39,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.56
+   "expensePct": 1.56,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6484,7 +9414,18 @@
    "fundSize100M": 2.98,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.55
+   "expensePct": 1.55,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6508,7 +9449,18 @@
    "fundSize100M": 240.47,
    "dist12m": 0.95,
    "yieldPct": 5.8,
-   "expensePct": 1.04
+   "expensePct": 1.04,
+   "payoutCount12m": 13,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6532,7 +9484,18 @@
    "fundSize100M": 28.23,
    "dist12m": 7.0,
    "yieldPct": 24.18,
-   "expensePct": 0.59
+   "expensePct": 0.59,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-24",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6556,7 +9519,18 @@
    "fundSize100M": 23.91,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.27
+   "expensePct": 1.27,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6580,7 +9554,18 @@
    "fundSize100M": 8.05,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.15
+   "expensePct": 1.15,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6604,7 +9589,18 @@
    "fundSize100M": 68.57,
    "dist12m": 4.32,
    "yieldPct": 13.86,
-   "expensePct": 0.21
+   "expensePct": 0.21,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6628,7 +9624,18 @@
    "fundSize100M": 81.61,
    "dist12m": 2.508,
    "yieldPct": 12.08,
-   "expensePct": 0.73
+   "expensePct": 0.73,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 15.33,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 84.67,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 84.67
   },
   {
    "market": "TWSE",
@@ -6652,7 +9659,18 @@
    "fundSize100M": 25.53,
    "dist12m": 1.341,
    "yieldPct": 8.29,
-   "expensePct": 0.68
+   "expensePct": 0.68,
+   "payoutCount12m": 6,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2026-12-23",
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-27",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6676,7 +9694,18 @@
    "fundSize100M": 4.85,
    "dist12m": 0.529,
    "yieldPct": 3.55,
-   "expensePct": 1.29
+   "expensePct": 1.29,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -6700,7 +9729,18 @@
    "fundSize100M": 39.36,
    "dist12m": 2.75,
    "yieldPct": 9.76,
-   "expensePct": 1.08
+   "expensePct": 1.08,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-04-20",
+   "compDividendPct": 4.12,
+   "compInterestPct": 0.24,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 95.64,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 95.64
   },
   {
    "market": "TWSE",
@@ -6724,7 +9764,18 @@
    "fundSize100M": 53.05,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.17
+   "expensePct": 1.17,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -6748,7 +9799,18 @@
    "fundSize100M": 11.62,
    "dist12m": 4.5,
    "yieldPct": 9.94,
-   "expensePct": 1.27
+   "expensePct": 1.27,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6772,7 +9834,18 @@
    "fundSize100M": 23.76,
    "dist12m": 4.2,
    "yieldPct": 15.98,
-   "expensePct": 0.87
+   "expensePct": 0.87,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 8.28,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 91.72,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 91.72
   },
   {
    "market": "TWSE",
@@ -6796,7 +9869,18 @@
    "fundSize100M": 26.04,
    "dist12m": 3.38,
    "yieldPct": 9.23,
-   "expensePct": 0.94
+   "expensePct": 0.94,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-08-18",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6820,7 +9904,18 @@
    "fundSize100M": 144.52,
    "dist12m": 2.03,
    "yieldPct": 7.35,
-   "expensePct": 0.84
+   "expensePct": 0.84,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6844,7 +9939,18 @@
    "fundSize100M": 22.7,
    "dist12m": 1.92,
    "yieldPct": 7.11,
-   "expensePct": 1.12
+   "expensePct": 1.12,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-06-16",
+   "compDividendPct": 7.73,
+   "compInterestPct": 0.09,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 92.18,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 92.18
   },
   {
    "market": "TWSE",
@@ -6868,7 +9974,18 @@
    "fundSize100M": 15.42,
    "dist12m": 3.5,
    "yieldPct": 15.71,
-   "expensePct": 1.23
+   "expensePct": 1.23,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-01-19",
+   "compDividendPct": 10.57,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 89.43,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 89.43
   },
   {
    "market": "TWSE",
@@ -6892,7 +10009,18 @@
    "fundSize100M": 1482.98,
    "dist12m": 5.18,
    "yieldPct": 18.93,
-   "expensePct": 0.82
+   "expensePct": 0.82,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-18",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6916,7 +10044,18 @@
    "fundSize100M": 5802.82,
    "dist12m": 4.13,
    "yieldPct": 16.11,
-   "expensePct": 0.69
+   "expensePct": 0.69,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6940,7 +10079,18 @@
    "fundSize100M": 4.67,
    "dist12m": 0.206,
    "yieldPct": 0.94,
-   "expensePct": 1.64
+   "expensePct": 1.64,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2025-01-17",
+   "compDividendPct": 99.66,
+   "compInterestPct": 0.34,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -6964,7 +10114,18 @@
    "fundSize100M": 12.52,
    "dist12m": 2.39,
    "yieldPct": 12.23,
-   "expensePct": 0.79
+   "expensePct": 0.79,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -6988,7 +10149,18 @@
    "fundSize100M": 769.88,
    "dist12m": 4.1,
    "yieldPct": 12.51,
-   "expensePct": 0.38
+   "expensePct": 0.38,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 14.29,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 85.71,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 85.71
   },
   {
    "market": "TWSE",
@@ -7012,7 +10184,18 @@
    "fundSize100M": 343.7,
    "dist12m": 4.76,
    "yieldPct": 14.64,
-   "expensePct": 0.59
+   "expensePct": 0.59,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-08-18",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7036,7 +10219,18 @@
    "fundSize100M": 136.13,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.9
+   "expensePct": 0.9,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -7060,7 +10254,18 @@
    "fundSize100M": 27.93,
    "dist12m": 1.9,
    "yieldPct": 7.7,
-   "expensePct": 1.09
+   "expensePct": 1.09,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7084,7 +10289,18 @@
    "fundSize100M": 699.89,
    "dist12m": 5.73,
    "yieldPct": 20.3,
-   "expensePct": 0.56
+   "expensePct": 0.56,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7108,7 +10324,18 @@
    "fundSize100M": 1476.83,
    "dist12m": 3.11,
    "yieldPct": 13.75,
-   "expensePct": 0.9
+   "expensePct": 0.9,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7132,7 +10359,18 @@
    "fundSize100M": 33.67,
    "dist12m": 2.416,
    "yieldPct": 11.53,
-   "expensePct": 0.71
+   "expensePct": 0.71,
+   "payoutCount12m": 6,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-24",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7156,7 +10394,18 @@
    "fundSize100M": 15.42,
    "dist12m": 0.9,
    "yieldPct": 5.92,
-   "expensePct": 1.03
+   "expensePct": 1.03,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7180,7 +10429,18 @@
    "fundSize100M": 144.53,
    "dist12m": 3.385,
    "yieldPct": 13.39,
-   "expensePct": 0.68
+   "expensePct": 0.68,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7204,7 +10464,18 @@
    "fundSize100M": 502.57,
    "dist12m": 3.03,
    "yieldPct": 6.85,
-   "expensePct": 0.64
+   "expensePct": 0.64,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-09-16",
+   "compDividendPct": 10.93,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 89.07,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 89.07
   },
   {
    "market": "TWSE",
@@ -7228,7 +10499,18 @@
    "fundSize100M": 34.58,
    "dist12m": 1.42,
    "yieldPct": 7.54,
-   "expensePct": 0.39
+   "expensePct": 0.39,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-15",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7252,7 +10534,18 @@
    "fundSize100M": 27.59,
    "dist12m": 1.09,
    "yieldPct": 4.78,
-   "expensePct": 0.72
+   "expensePct": 0.72,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7276,7 +10569,18 @@
    "fundSize100M": 256.97,
    "dist12m": 1.31,
    "yieldPct": 6.41,
-   "expensePct": 1.02
+   "expensePct": 1.02,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-01",
+   "compDividendPct": 23.33,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 76.67,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 76.67
   },
   {
    "market": "TWSE",
@@ -7300,7 +10604,18 @@
    "fundSize100M": 574.28,
    "dist12m": 0.605,
    "yieldPct": 5.43,
-   "expensePct": 0.62
+   "expensePct": 0.62,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-10",
+   "compDividendPct": 20.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 80.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 80.0
   },
   {
    "market": "TWSE",
@@ -7324,7 +10639,18 @@
    "fundSize100M": 99.88,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.19
+   "expensePct": 1.19,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -7348,7 +10674,18 @@
    "fundSize100M": 12.17,
    "dist12m": 1.908,
    "yieldPct": 10.44,
-   "expensePct": 0.9
+   "expensePct": 0.9,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7372,7 +10709,18 @@
    "fundSize100M": 9.98,
    "dist12m": 0.978,
    "yieldPct": 5.37,
-   "expensePct": 1.16
+   "expensePct": 1.16,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 73.39,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 26.61,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 26.61
   },
   {
    "market": "TWSE",
@@ -7397,7 +10745,18 @@
    "fundSize100M": 118.28,
    "dist12m": 1.092,
    "yieldPct": 7.51,
-   "expensePct": 0.4
+   "expensePct": 0.4,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7421,7 +10780,18 @@
    "fundSize100M": 51.85,
    "dist12m": 0.696,
    "yieldPct": 5.37,
-   "expensePct": 0.82
+   "expensePct": 0.82,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": "2027-01-06",
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-03",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7445,7 +10815,18 @@
    "fundSize100M": 120.58,
    "dist12m": 2.54,
    "yieldPct": 9.07,
-   "expensePct": 0.39
+   "expensePct": 0.39,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7469,7 +10850,18 @@
    "fundSize100M": 36.35,
    "dist12m": 3.02,
    "yieldPct": 15.73,
-   "expensePct": 1.27
+   "expensePct": 1.27,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-18",
+   "compDividendPct": 14.6,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 85.4,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 85.4
   },
   {
    "market": "TWSE",
@@ -7493,7 +10885,18 @@
    "fundSize100M": 29.0,
    "dist12m": 2.0,
    "yieldPct": 17.7,
-   "expensePct": 0.17
+   "expensePct": 0.17,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-16",
+   "compDividendPct": 5.52,
+   "compInterestPct": 0.08,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 94.4,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 94.4
   },
   {
    "market": "TWSE",
@@ -7517,7 +10920,18 @@
    "fundSize100M": 35.23,
    "dist12m": 1.14,
    "yieldPct": 8.33,
-   "expensePct": 0.87
+   "expensePct": 0.87,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7541,7 +10955,18 @@
    "fundSize100M": 424.44,
    "dist12m": 0.756,
    "yieldPct": 7.91,
-   "expensePct": 0.41
+   "expensePct": 0.41,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-03",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7565,7 +10990,18 @@
    "fundSize100M": 21.14,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.86
+   "expensePct": 0.86,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -7589,7 +11025,18 @@
    "fundSize100M": 4.56,
    "dist12m": 1.06,
    "yieldPct": 8.08,
-   "expensePct": 0.8
+   "expensePct": 0.8,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7613,7 +11060,18 @@
    "fundSize100M": 12.85,
    "dist12m": 0.955,
    "yieldPct": 4.49,
-   "expensePct": 1.33
+   "expensePct": 1.33,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 94.64,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 5.36,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 5.36
   },
   {
    "market": "TWSE",
@@ -7637,7 +11095,18 @@
    "fundSize100M": 96.18,
    "dist12m": 1.319,
    "yieldPct": 11.06,
-   "expensePct": 0.77
+   "expensePct": 0.77,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7661,7 +11130,18 @@
    "fundSize100M": 26.32,
    "dist12m": 1.13,
    "yieldPct": 9.53,
-   "expensePct": 0.82
+   "expensePct": 0.82,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-15",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7685,7 +11165,18 @@
    "fundSize100M": 15.81,
    "dist12m": 0.951,
    "yieldPct": 8.05,
-   "expensePct": 1.07
+   "expensePct": 1.07,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7709,7 +11200,18 @@
    "fundSize100M": 13.86,
    "dist12m": 1.496,
    "yieldPct": 11.58,
-   "expensePct": 1.61
+   "expensePct": 1.61,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -7733,7 +11235,18 @@
    "fundSize100M": 80.32,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 1.07
+   "expensePct": 1.07,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -7757,7 +11270,18 @@
    "fundSize100M": 8.48,
    "dist12m": 1.0,
    "yieldPct": 6.28,
-   "expensePct": 1.02
+   "expensePct": 1.02,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7781,7 +11305,18 @@
    "fundSize100M": 3.07,
    "dist12m": 0.93,
    "yieldPct": 4.29,
-   "expensePct": 1.21
+   "expensePct": 1.21,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 18.18,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 81.82,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 81.82
   },
   {
    "market": "TWSE",
@@ -7805,7 +11340,18 @@
    "fundSize100M": 39.07,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.54
+   "expensePct": 0.54,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -7829,7 +11375,18 @@
    "fundSize100M": 9.24,
    "dist12m": 1.0,
    "yieldPct": 9.47,
-   "expensePct": 0.54
+   "expensePct": 0.54,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-08-18",
+   "compDividendPct": 3.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 97.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 97.0
   },
   {
    "market": "TWSE",
@@ -7853,7 +11410,18 @@
    "fundSize100M": 82.27,
    "dist12m": 0.668,
    "yieldPct": 4.27,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7877,7 +11445,18 @@
    "fundSize100M": 68.75,
    "dist12m": 1.84,
    "yieldPct": 10.91,
-   "expensePct": 0.97
+   "expensePct": 0.97,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 69.87,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 30.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.13,
+   "compTaxSharePct": 30.0
   },
   {
    "market": "TWSE",
@@ -7901,7 +11480,18 @@
    "fundSize100M": 31.46,
    "dist12m": 2.406,
    "yieldPct": 12.95,
-   "expensePct": 0.73
+   "expensePct": 0.73,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-16",
+   "compDividendPct": 3.52,
+   "compInterestPct": 0.05,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 96.43,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 96.43
   },
   {
    "market": "TWSE",
@@ -7925,7 +11515,18 @@
    "fundSize100M": 80.84,
    "dist12m": 0.4,
    "yieldPct": 2.84,
-   "expensePct": 0.21
+   "expensePct": 0.21,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7949,7 +11550,18 @@
    "fundSize100M": 10.64,
    "dist12m": 2.381,
    "yieldPct": 9.36,
-   "expensePct": 0.33
+   "expensePct": 0.33,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7973,7 +11585,18 @@
    "fundSize100M": 4.9,
    "dist12m": 0.53,
    "yieldPct": 3.5,
-   "expensePct": 0.29
+   "expensePct": 0.29,
+   "payoutCount12m": 3,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -7997,7 +11620,18 @@
    "fundSize100M": 165.57,
    "dist12m": 2.174,
    "yieldPct": 12.65,
-   "expensePct": 1.07
+   "expensePct": 1.07,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 3.63,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 96.37,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 96.37
   },
   {
    "market": "TWSE",
@@ -8021,7 +11655,18 @@
    "fundSize100M": 3.75,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.89
+   "expensePct": 0.89,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8045,7 +11690,18 @@
    "fundSize100M": 29.03,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.38
+   "expensePct": 0.38,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8069,7 +11725,18 @@
    "fundSize100M": 11.49,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.23
+   "expensePct": 0.23,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8093,7 +11760,18 @@
    "fundSize100M": 31.49,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.19
+   "expensePct": 0.19,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8117,7 +11795,18 @@
    "fundSize100M": 2238.19,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8141,7 +11830,18 @@
    "fundSize100M": 16.67,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-26",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -8165,7 +11865,18 @@
    "fundSize100M": 7.85,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8189,7 +11900,18 @@
    "fundSize100M": 49.96,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8213,7 +11935,18 @@
    "fundSize100M": 2916.76,
    "dist12m": 1.83,
    "yieldPct": 8.82,
-   "expensePct": 1.67
+   "expensePct": 1.67,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -8237,7 +11970,18 @@
    "fundSize100M": 30.18,
    "dist12m": 0.852,
    "yieldPct": 7.73,
-   "expensePct": 0.4
+   "expensePct": 0.4,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 13.41,
+   "compInterestPct": 60.98,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 25.61,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 25.61
   },
   {
    "market": "TWSE",
@@ -8261,7 +12005,18 @@
    "fundSize100M": 83.83,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8285,7 +12040,18 @@
    "fundSize100M": 63.79,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8309,7 +12075,18 @@
    "fundSize100M": 41.27,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8333,7 +12110,18 @@
    "fundSize100M": 91.53,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8357,7 +12145,18 @@
    "fundSize100M": 20.28,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8381,7 +12180,18 @@
    "fundSize100M": 122.96,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8405,7 +12215,18 @@
    "fundSize100M": 45.42,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8429,7 +12250,18 @@
    "fundSize100M": 415.86,
    "dist12m": 2.437,
    "yieldPct": 15.39,
-   "expensePct": 1.34
+   "expensePct": 1.34,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-11-17",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -8453,7 +12285,18 @@
    "fundSize100M": 6.43,
    "dist12m": 0.624,
    "yieldPct": 6.52,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -8477,7 +12320,18 @@
    "fundSize100M": 2.29,
    "dist12m": 1.0,
    "yieldPct": 7.84,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-09-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -8501,7 +12355,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8525,7 +12390,18 @@
    "fundSize100M": 12.48,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8549,7 +12425,18 @@
    "fundSize100M": 8.26,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8573,7 +12460,18 @@
    "fundSize100M": 3.68,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8597,7 +12495,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8621,7 +12530,18 @@
    "fundSize100M": null,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8645,7 +12565,18 @@
    "fundSize100M": 7.96,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.6
+   "expensePct": 0.6,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8669,7 +12600,18 @@
    "fundSize100M": 8.77,
    "dist12m": 0.724,
    "yieldPct": 7.34,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -8694,7 +12636,18 @@
    "fundSize100M": 91.32,
    "dist12m": 1.324,
    "yieldPct": 11.23,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 4,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -8718,7 +12671,18 @@
    "fundSize100M": 112.97,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 8,
+   "payoutFreq": "季配",
+   "nextExDivDate": "2027-01-04",
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-01",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -8742,7 +12706,18 @@
    "fundSize100M": 267.52,
    "dist12m": 2.15,
    "yieldPct": 12.61,
-   "expensePct": 0.88
+   "expensePct": 0.88,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 2.79,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 97.21,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 97.21
   },
   {
    "market": "TWSE",
@@ -8766,7 +12741,18 @@
    "fundSize100M": 77.64,
    "dist12m": 0.601,
    "yieldPct": 5.78,
-   "expensePct": 0.13
+   "expensePct": 0.13,
+   "payoutCount12m": 12,
+   "payoutFreq": "月配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-03",
+   "compDividendPct": 0.0,
+   "compInterestPct": 100.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   },
   {
    "market": "TWSE",
@@ -8790,7 +12776,18 @@
    "fundSize100M": 4.55,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.32
+   "expensePct": 0.32,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8814,7 +12811,18 @@
    "fundSize100M": 19.31,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.42
+   "expensePct": 0.42,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8838,7 +12846,18 @@
    "fundSize100M": 367.32,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.55
+   "expensePct": 0.55,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8863,7 +12882,18 @@
    "fundSize100M": 9.26,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8887,7 +12917,18 @@
    "fundSize100M": 277.51,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.13
+   "expensePct": 0.13,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -8911,7 +12952,18 @@
    "fundSize100M": 654.4,
    "dist12m": 0.77,
    "yieldPct": 6.62,
-   "expensePct": 0.2
+   "expensePct": 0.2,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-21",
+   "compDividendPct": 2.44,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 97.48,
+   "compOtherPct": 0.08,
+   "compTaxSharePct": 97.48
   },
   {
    "market": "TWSE",
@@ -8935,7 +12987,18 @@
    "fundSize100M": 61.88,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 3,
+   "payoutFreq": "季配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 0.0,
+   "compInterestPct": 64.86,
+   "compEqualizationPct": 35.14,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 35.14
   },
   {
    "market": "TWSE",
@@ -8959,7 +13022,18 @@
    "fundSize100M": 420.1,
    "dist12m": 1.32,
    "yieldPct": 10.93,
-   "expensePct": 0.16
+   "expensePct": 0.16,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -8983,7 +13057,18 @@
    "fundSize100M": 75.1,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 0,
+   "payoutFreq": "近一年未配息",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": null,
+   "compDividendPct": null,
+   "compInterestPct": null,
+   "compEqualizationPct": null,
+   "compCapitalGainPct": null,
+   "compOtherPct": null,
+   "compTaxSharePct": null
   },
   {
    "market": "TWSE",
@@ -9007,7 +13092,18 @@
    "fundSize100M": 29.62,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": 0.03
+   "expensePct": 0.03,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-09-18",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -9031,7 +13127,18 @@
    "fundSize100M": 37.49,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 6.2,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 93.8,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 93.8
   },
   {
    "market": "TWSE",
@@ -9055,7 +13162,18 @@
    "fundSize100M": 48.14,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-10-19",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -9080,7 +13198,18 @@
    "fundSize100M": 89.36,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 1,
+   "payoutFreq": "年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-07-06",
+   "compDividendPct": 0.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 100.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 100.0
   },
   {
    "market": "TWSE",
@@ -9105,7 +13234,18 @@
    "fundSize100M": 94.97,
    "dist12m": null,
    "yieldPct": null,
-   "expensePct": null
+   "expensePct": null,
+   "payoutCount12m": 2,
+   "payoutFreq": "半年配",
+   "nextExDivDate": null,
+   "nextExDivAmount": null,
+   "compExDivDate": "2026-12-16",
+   "compDividendPct": 100.0,
+   "compInterestPct": 0.0,
+   "compEqualizationPct": 0.0,
+   "compCapitalGainPct": 0.0,
+   "compOtherPct": 0.0,
+   "compTaxSharePct": 0.0
   }
  ]
 }

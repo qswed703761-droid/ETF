@@ -9,6 +9,12 @@
   3. 預估淨值：證交所 MIS all_etf.txt（盤後預估淨值與前日結算淨值）
   4. 基金規模：投信投顧公會 SITCA「ETF基本資料」月報（基金規模台幣）
   5. 總費用率、近一年配息：MoneyDJ ETF 排行頁（總費用率排行／配息欄位）
+  6. 上市配息紀錄與組成：證交所 ETF e添富「配息清單列表」
+     （除息日、配息金額、預估收益分配組成占比：股利所得／利息所得／
+      收益平準金／已實現資本利得／其他所得）
+  7. 次回除息預告：證交所 OpenAPI /exchangeReport/TWT48U_ALL（上市除權除息預告表）、
+     櫃買 OpenAPI /tpex_exright_prepost（上櫃除權除息預告表）
+  8. 上櫃配息紀錄：MoneyDJ ETF 基本資料頁配息紀錄表（逐檔抓取）
 
 口徑與保護規則：
   - ETF 篩選：代號以 00 開頭（上市＋上櫃）。
@@ -16,12 +22,22 @@
   - 殖利率 = 近 12 個月配息總額 ÷ 收盤價 × 100（MoneyDJ「近一年配息」欄位）。
   - 折溢價只在「預估淨值日期 == 該市場收盤日期」時計算，否則留 null，
     避免把跨日價差誤算成折溢價。
+  - 配息次數：以最新收盤日為基準，往前 365 天內（不含基準日往前第 365 天）
+    的除息次數。配息頻率由次數推估：≥10 次月配、3–9 次季配、2 次半年配、
+    1 次年配、0 次近一年未配息（雙月配約 6 次，歸入季配區間，僅為推估）。
+  - 下次除息：基準日之後最早的除息日；金額未公告時金額留 null（頁面顯示待公告），
+    完全沒有預告時日期與金額皆 null（頁面顯示未預告）。
+  - 配息組成：取最近一期有組成占比的配息（證交所公告之預估占比，僅上市有此欄位；
+    上櫃無公開組成占比來源，留 null）。節稅占比 = 已實現資本利得占比 + 收益平準金占比。
   - 任一來源抓不到時，該欄位留 null 並在 metadata 註明，絕不捏造數字。
 
 無法自動刷新的欄位（需人工確認）：
   - MoneyDJ 頁面版型若改版，費用／配息解析會失效，屆時欄位變 null，
     請檢查 parse_moneydj_* 的欄位對應。
   - SITCA 月報每月中才公布上個月資料，腳本會自動往前找最近一個有資料的月份。
+  - 上櫃 ETF 的配息組成占比沒有公開的批次來源（證交所配息清單僅含上市），
+    組成欄位對上櫃一律留 null；上櫃配息次數來自 MoneyDJ 逐檔配息紀錄，
+    MoneyDJ 改版時該欄位會變 null。
 
 執行：python3 scripts/update_data.py
 輸出：data/etfs.json（相對專案根目錄）
@@ -32,7 +48,8 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +76,13 @@ MONEYDJ_DIST = (
 )
 MONEYDJ_TARGETS = [0, 1, 7, 15, 16, 22, 24]
 MONEYDJ_EXTRA_RANKS = ["mfe", "yeild", "price"]
+TWSE_DIVIDEND_LIST = (
+    "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    "?stkNo=&startDate={start}&endDate={end}"
+)
+TWSE_EXDIV_PREPOST = "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+TPEX_EXDIV_PREPOST = "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost"
+MONEYDJ_BASIC_DIV = "https://www.moneydj.com/ETF/X/Basic/Basic0005.xdjhtm?etfid={code}.TW"
 
 
 def fetch(url, timeout=60):
@@ -149,6 +173,17 @@ def base_row(market, code, name, date_iso, o, h, l, c, change, vol_shares, value
         "dist12m": None,
         "yieldPct": None,
         "expensePct": None,
+        "payoutCount12m": None,
+        "payoutFreq": None,
+        "nextExDivDate": None,
+        "nextExDivAmount": None,
+        "compExDivDate": None,
+        "compDividendPct": None,
+        "compInterestPct": None,
+        "compEqualizationPct": None,
+        "compCapitalGainPct": None,
+        "compOtherPct": None,
+        "compTaxSharePct": None,
     }
 
 
@@ -324,6 +359,136 @@ def load_moneydj(url_template, value_header):
     return out, date_str
 
 
+def tw_date_to_iso(s):
+    """民國日期字串（如 115年12月16日）轉 ISO；失敗回 None。"""
+    m = re.search(r"(\d{3})年(\d{1,2})月(\d{1,2})日", str(s or ""))
+    if not m:
+        return roc_to_iso(s)
+    return f"{int(m.group(1)) + 1911:04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+
+
+def parse_composition(block):
+    """從證交所配息清單列的隱藏區塊解析預估收益分配組成占比。"""
+    def pct(label):
+        m = re.search(re.escape(label) + r"占比\s*([\d.]+)\s*%", block)
+        return float(m.group(1)) if m else None
+
+    comp = {
+        "dividend": pct("股利所得"),
+        "interest": pct("利息所得"),
+        "equalization": pct("收益平準金"),
+        "capitalGain": pct("已實現資本利得"),
+        "other": pct("其他所得"),
+    }
+    return comp if any(v is not None for v in comp.values()) else None
+
+
+def load_twse_dividends(anchor):
+    """證交所 ETF e添富配息清單：回傳 {code: [{exDate, amount, comp}]}。
+
+    頁面為伺服器渲染的完整表格（每列含隱藏的組成占比區塊），一次抓取
+    涵蓋查詢區間內全部上市 ETF 配息。amount 為空字串代表金額尚未公告。
+    """
+    start = (anchor - timedelta(days=400)).strftime("%Y%m%d")
+    end = (anchor + timedelta(days=150)).strftime("%Y%m%d")
+    text = fetch(TWSE_DIVIDEND_LIST.format(start=start, end=end), timeout=120)
+    out = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
+        tds = re.findall(r"<td>(.*?)</td>", tr, re.S)
+        if len(tds) < 6:
+            continue
+        code = re.sub(r"<[^>]+>", "", tds[0]).strip()
+        if not code.startswith("00"):
+            continue
+        ex = tw_date_to_iso(re.sub(r"<[^>]+>", "", tds[2]))
+        if not ex:
+            continue
+        amount = num(re.sub(r"<[^>]+>", "", tds[5]))
+        out.setdefault(code, []).append({
+            "exDate": ex,
+            "amount": amount,
+            "comp": parse_composition(tr),
+        })
+    return out
+
+
+def load_exdiv_prepost():
+    """除權除息預告表（上市＋上櫃）：回傳 {code: [(exDate, amount|None)]}。
+
+    只收除息（上市 Exdividend 含「息」；上櫃 ExRrightsExDividend 含「除息」），
+    CashDividend 為 0 或空白代表金額尚未公告，轉 None。
+    """
+    out = {}
+    try:
+        for r in fetch_json(TWSE_EXDIV_PREPOST):
+            code = str(r.get("Code", "")).strip()
+            if not code.startswith("00") or "息" not in str(r.get("Exdividend", "")):
+                continue
+            d = roc_to_iso(r.get("Date"))
+            amt = num(r.get("CashDividend"))
+            if d:
+                out.setdefault(code, []).append((d, amt if amt else None))
+    except Exception:
+        pass
+    try:
+        for r in fetch_json(TPEX_EXDIV_PREPOST):
+            code = str(r.get("SecuritiesCompanyCode", "")).strip()
+            if not code.startswith("00") or "除息" not in str(r.get("ExRrightsExDividend", "")):
+                continue
+            d = roc_to_iso(r.get("ExRrightsExDividendDate"))
+            amt = num(r.get("CashDividend"))
+            if d:
+                out.setdefault(code, []).append((d, amt if amt else None))
+    except Exception:
+        pass
+    return out
+
+
+def load_otc_payout_history(codes):
+    """MoneyDJ 上櫃 ETF 配息紀錄（逐檔）：回傳 {code: [(exDate, amount)]}，抓不到的 code 不放入。"""
+
+    def one(code):
+        try:
+            text = fetch(MONEYDJ_BASIC_DIV.format(code=code), timeout=30)
+        except Exception:
+            return code, None
+        header, rows = extract_table(text, ["除息日", "配息總額"])
+        if not header:
+            return code, None
+        di = next(i for i, h in enumerate(header) if "除息日" in h)
+        ai = next(i for i, h in enumerate(header) if "配息總額" in h)
+        hist = []
+        for r in rows:
+            if len(r) <= max(di, ai):
+                continue
+            d = roc_to_iso(r[di])
+            if d:
+                hist.append((d, num(r[ai])))
+        return code, hist
+
+    out = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for code, hist in ex.map(one, codes):
+            if hist is not None:
+                out[code] = hist
+    return out
+
+
+def freq_label(count):
+    """依近 12 個月配息次數推估頻率標籤。"""
+    if count is None:
+        return None
+    if count >= 10:
+        return "月配"
+    if count >= 3:
+        return "季配"
+    if count == 2:
+        return "半年配"
+    if count == 1:
+        return "年配"
+    return "近一年未配息"
+
+
 def main():
     notes = []
     listed, listed_dates = [], []
@@ -398,6 +563,70 @@ def main():
         if r["nav"] and r["close"] and r["navDate"] and r["navDate"] == close_date.get(r["market"]):
             r["premiumPct"] = round((r["close"] - r["nav"]) / r["nav"] * 100, 2)
 
+    # 配息次數／頻率、下次除息、配息組成
+    anchor = max(close_date.values()) if close_date else datetime.now(TAIPEI).strftime("%Y-%m-%d")
+    anchor_d = date.fromisoformat(anchor)
+    win_start = (anchor_d - timedelta(days=365)).isoformat()
+
+    twse_divs = {}
+    try:
+        twse_divs = load_twse_dividends(anchor_d)
+    except Exception as e:
+        notes.append(f"證交所配息清單抓取失敗：{e}")
+    if not twse_divs:
+        notes.append("證交所配息清單未取得（上市配息次數與組成留 null）")
+    prepost = load_exdiv_prepost()
+    if not prepost:
+        notes.append("除權除息預告表未取得（下次除息僅用配息清單）")
+    otc_codes = [c for c, r in etfs.items() if r["market"] == "TPEx"]
+    otc_hist = {}
+    try:
+        otc_hist = load_otc_payout_history(otc_codes)
+    except Exception as e:
+        notes.append(f"MoneyDJ 上櫃配息紀錄抓取失敗：{e}")
+    if len(otc_hist) < len(otc_codes):
+        notes.append(f"MoneyDJ 上櫃配息紀錄僅取得 {len(otc_hist)}/{len(otc_codes)} 檔，其餘配息次數留 null")
+
+    for code, r in etfs.items():
+        # 配息次數（近 12 個月，含基準日當天除息）
+        if r["market"] == "TWSE":
+            if twse_divs:
+                pays = twse_divs.get(code, [])
+                r["payoutCount12m"] = sum(1 for p in pays if win_start < p["exDate"] <= anchor)
+        else:
+            hist = otc_hist.get(code)
+            if hist is not None:
+                r["payoutCount12m"] = sum(1 for d, _ in hist if win_start < d <= anchor)
+        r["payoutFreq"] = freq_label(r["payoutCount12m"])
+
+        # 下次除息：配息清單與預告表合併，取基準日之後最早者
+        cands = {}
+        for p in twse_divs.get(code, []):
+            if p["exDate"] > anchor:
+                cands[p["exDate"]] = p["amount"]
+        for d, amt in prepost.get(code, []):
+            if d > anchor and (d not in cands or cands[d] is None):
+                cands[d] = amt
+        if cands:
+            nd = min(cands)
+            r["nextExDivDate"] = nd
+            r["nextExDivAmount"] = cands[nd]
+
+        # 配息組成：最近一期有組成占比者（優先取基準日以前最近一期）
+        with_comp = [p for p in twse_divs.get(code, []) if p["comp"]]
+        if with_comp:
+            past = [p for p in with_comp if p["exDate"] <= anchor]
+            pick = max(past or with_comp, key=lambda p: p["exDate"])
+            c = pick["comp"]
+            r["compExDivDate"] = pick["exDate"]
+            r["compDividendPct"] = c["dividend"]
+            r["compInterestPct"] = c["interest"]
+            r["compEqualizationPct"] = c["equalization"]
+            r["compCapitalGainPct"] = c["capitalGain"]
+            r["compOtherPct"] = c["other"]
+            if c["capitalGain"] is not None and c["equalization"] is not None:
+                r["compTaxSharePct"] = round(c["capitalGain"] + c["equalization"], 2)
+
     rows = sorted(etfs.values(), key=lambda r: (r["market"], r["code"]))
     total = len(rows)
 
@@ -422,6 +651,12 @@ def main():
                              "date": sitca_ym, "coverage": cov("fundSize100M")},
             "yieldPct": {"source": "MoneyDJ 近一年配息 ÷ 收盤價", "date": dist_date, "coverage": cov("yieldPct")},
             "expensePct": {"source": "MoneyDJ ETF 總費用率排行", "date": expense_date, "coverage": cov("expensePct")},
+            "payoutFreq": {"source": "近 12 個月除息次數推估（上市：證交所 ETF e添富配息清單；上櫃：MoneyDJ 配息紀錄）",
+                           "date": anchor, "coverage": cov("payoutCount12m")},
+            "nextExDiv": {"source": "證交所配息清單＋上市/上櫃除權除息預告表（金額空白＝待公告）",
+                          "date": anchor, "coverage": cov("nextExDivDate")},
+            "composition": {"source": "證交所配息清單 預估收益分配組成占比（僅上市；上櫃無公開組成占比來源）",
+                            "date": anchor, "coverage": cov("compTaxSharePct")},
         },
         "notes": notes,
         "disclaimer": "官方 OpenAPI 為最新公布快照，非盤中即時資料；本頁數字為市場事實，不構成投資建議。",
