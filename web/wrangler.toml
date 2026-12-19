@@ -1,0 +1,8 @@
+# 家人用的篩選器網頁（靜態檔，放在 Cloudflare Workers 靜態資源）。跟雷達的 etf-tools Worker 是分開的。
+# 部署：先 node web/build.mjs，再在 cloudflare 資料夾執行 npx wrangler deploy --config ../web/wrangler.toml（或直接執行 web/deploy.bat）
+name = "etf-screener"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./public"

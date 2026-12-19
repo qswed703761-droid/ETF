@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ETF 篩選器">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>台灣 ETF 篩選器（進階版）</title>
 <style>
   :root{
@@ -69,7 +76,11 @@
   .src{font-size:12.5px;line-height:1.9;color:var(--muted)}
   .src b{color:var(--text)}
   a{color:#9ecbff}
-  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} input[type=text]{min-width:160px;flex:1} }
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} input[type=text]{min-width:160px;flex:1}
+    .wrap{padding:10px}
+    /* 手機橫向捲動表格時，第一欄（代號／名稱）固定在左邊 */
+    #tbl td.l,#tbl th:first-child{position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--border)}
+    #tbl td.l{max-width:46vw;min-width:150px} }
 </style>
 </head>
 <body>
@@ -591,6 +602,9 @@ function bind(){
   computeDaysToEx();
   bind(); syncControls(); renderMeta(); renderStats(); renderHead(); render();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>

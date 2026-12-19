@@ -41,8 +41,8 @@ function addMonths(m, n) { let [y, mo] = m.split("-").map(Number); mo += n; whil
 const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 // ---------------------------------------------------------------- 名單與快取
-// 只算規模夠大的 ETF（預設 ≥ 1000 億；可用 --min-size 改），雷達原本的 14 檔一律保留
-const MIN_SIZE = +opt("--min-size", 1000);
+// 只算規模夠大的 ETF（預設 ≥ 300 億；可用 --min-size 改），雷達原本的 14 檔一律保留
+const MIN_SIZE = +opt("--min-size", 300);
 // 額外指定要算的 ETF（radar/watchlist.json 的 codes），不受規模門檻限制
 const WATCHLIST = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "radar", "watchlist.json"), "utf8")).codes || []; } catch { return []; } })();
 const universe = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "etfs.json"), "utf8")).etfs

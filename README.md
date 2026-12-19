@@ -101,7 +101,7 @@ README.md
 另有一套「回檔加碼雷達」，跟上面的篩選器是兩個獨立的東西，但篩選器的「罕見」欄吃它的結果：
 
 - **電腦負責算**（`radar/local/run.mjs`、`run.bat`）：每週一到週五 19:00 由 Windows 工作排程器「ETF雷達每日計算」執行。
-  抓規模 ≥ 1000 億的 ETF（加上原本固定的 14 檔）的歷史價格與除息資料，算出「近 10 日回檔在自身歷史有多罕見」，上傳到 Worker。
+  抓規模 ≥ 300 億的 ETF（加上原本固定的 14 檔）的歷史價格與除息資料，算出「近 10 日回檔在自身歷史有多罕見」，上傳到 Worker。
   門檻可用 `--min-size` 改；歷史價格快取在 `radar/cache/`（不進 git），已抓完的月份不會重抓。
 - **Worker 每天只做一次**（`cloudflare/`）：週二到週六早上 08:00（台灣）檢查有沒有新結果，有就推播 Telegram；
   昨晚電腦沒上傳會推「昨晚沒更新」提醒；休市日不打擾。另外提供公開唯讀的 `/api/radar-levels` 給篩選器使用。
@@ -109,5 +109,9 @@ README.md
 
 - **自選**：篩選器每檔旁有 ☆，點一下加入自選（存在該瀏覽器的 localStorage，不同裝置各自一份），上方「只看自選 ★」可只看自選。
   想讓規模不夠大的 ETF 也算罕見度，把代號加進 `radar/watchlist.json` 的 `codes`，電腦下次排程就會一起算。
+
+- **手機 App（PWA）**：篩選器已部署到 Cloudflare：https://etf-screener.qswed703761.workers.dev ，用手機瀏覽器開啟後
+  「加到主畫面」就像 App（iPhone 用 Safari 的分享選單，Android 用 Chrome 的「安裝應用程式」）。網頁原始檔在 `web/`，
+  `web/deploy.bat` 重新打包並部署；每天 19:00 的排程也會順便更新資料快照並重新部署。
 
 手動補跑：在 `D:\ETF` 執行 `node radar/local/run.mjs`（`--no-upload` 只算不傳、`--max-minutes N` 限制抓資料時間）。
