@@ -137,8 +137,27 @@ async function stageScreener(env, today, lastChance) {
   const list = await getJson(`${OPENAPI}/exchangeReport/STOCK_DAY_ALL`);
   const { day, rows, raw } = parseStockDayAll(list);
   if (day !== today) {
-    if (lastChance) { await setRun(env, today, { stage: "closed", finished_at: new Date().toISOString(), msg: `證交所最新資料是 ${day}，今天沒有交易資料` }); return "今天沒有交易資料，停止"; }
-    return `證交所資料還是 ${day}，稍後再試`;
+    // 證交所整批資料（STOCK_DAY_ALL）常比當天晚一天才更新。改用 0050 單檔日成交確認今天有沒有開盤：
+    // 有的話改走「補資料」流程，抓 14 檔雷達 ETF 當月的單檔日成交，當天就能算雷達、推播。
+    const probe = parseStockDay(await getJson(`${TWSE}/exchangeReport/STOCK_DAY?response=json&date=${compact(today.slice(0, 7) + "-01")}&stockNo=0050`));
+    if (!probe.some(r => r[0] === today)) {
+      if (lastChance) { await setRun(env, today, { stage: "closed", finished_at: new Date().toISOString(), msg: `證交所最新資料是 ${day}，今天沒有交易資料` }); return "今天沒有交易資料，停止"; }
+      return `證交所資料還是 ${day}，稍後再試`;
+    }
+    const stmts = [];
+    if (day > ((await env.DB.prepare("SELECT MAX(day) d FROM screener").first())?.d || "")) // 整批資料雖晚一天，仍更新選股器
+      stmts.push(env.DB.prepare("INSERT OR REPLACE INTO screener (day, data, at) VALUES (?,?,?)").bind(day, JSON.stringify(rows), new Date().toISOString()));
+    const prev = (await env.DB.prepare("SELECT code, MAX(d) d FROM prices WHERE d < ? GROUP BY code").bind(today).all()).results;
+    const prevBy = Object.fromEntries(prev.map(r => [r.code, r.d]));
+    const gaps = [];
+    for (const c of CODES) {
+      let ym = (prevBy[c] || addDays(today, -40)).slice(0, 7);
+      const end = today.slice(0, 7);
+      for (let n = 0; ym <= end && n < 3; n++) { gaps.push([c, ym]); ym = addDays(ym + "-28", 7).slice(0, 7); }
+    }
+    if (stmts.length) await env.DB.batch(stmts);
+    await setRun(env, today, { stage: "gap", gaps: JSON.stringify(gaps), msg: `整批資料還是 ${day}，改用單檔日成交（${CODES.length} 檔）` });
+    return `整批資料還是 ${day}，但今天有開盤：改用單檔日成交補資料（${gaps.length} 個月份）`;
   }
   // 選股器資料
   const stmts = [env.DB.prepare("INSERT OR REPLACE INTO screener (day, data, at) VALUES (?,?,?)").bind(day, JSON.stringify(rows), new Date().toISOString())];
@@ -195,7 +214,7 @@ async function stageCalc(env, today) {
   const todo = CODES.filter(c => !done.includes(c));
   // 0050 有 8 年資料，單獨算；其他一次算幾檔（免費方案 CPU 10ms）
   const batch = todo[0] === "0050" ? ["0050"] : todo.slice(0, +(env.CALC_BATCH || 3));
-  const scr = await env.DB.prepare("SELECT data FROM screener WHERE day=?").bind(today).first();
+  const scr = await env.DB.prepare("SELECT data FROM screener ORDER BY day DESC LIMIT 1").first();
   const names = Object.fromEntries(JSON.parse(scr ? scr.data : "[]").map(r => [r[0], r[1]]));
   const cut = `${+today.slice(0, 4) - 3}-${today.slice(5, 7)}-01`; // 非 0050 只需要近 2 年多；計算時會再切一次
   const q = await env.DB.batch(batch.flatMap(c => [
