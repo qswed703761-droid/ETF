@@ -41,8 +41,11 @@ function addMonths(m, n) { let [y, mo] = m.split("-").map(Number); mo += n; whil
 const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 // ---------------------------------------------------------------- 名單與快取
+// 只算規模夠大的 ETF（預設 ≥ 1000 億；可用 --min-size 改），雷達原本的 14 檔一律保留
+const MIN_SIZE = +opt("--min-size", 1000);
 const universe = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "etfs.json"), "utf8")).etfs
-  .filter(e => /^00/.test(e.code)).map(e => ({ code: e.code, name: e.name, market: e.market }));
+  .filter(e => /^00/.test(e.code) && ((e.fundSize100M ?? 0) >= MIN_SIZE || RADAR14.includes(e.code)))
+  .map(e => ({ code: e.code, name: e.name, market: e.market }));
 const names = Object.fromEntries(universe.map(u => [u.code, u.name]));
 const marketOf = Object.fromEntries(universe.map(u => [u.code, u.market]));
 let codes = universe.map(u => u.code);
