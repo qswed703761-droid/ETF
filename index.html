@@ -32,7 +32,6 @@
   input[type=number]{width:96px}
   button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
   button:hover{border-color:var(--accent)}
-  button.preset{border-color:#5a4a12;background:#2a230d}
   .chip{background:var(--chip);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
   .chip.on{background:var(--chip-on);color:#111;border-color:var(--chip-on);font-weight:700}
   .scen-card{border:1px solid #5a4a12;background:#1d1908;border-radius:10px;padding:12px 14px;margin-top:10px}
@@ -83,15 +82,10 @@
   </div>
 
   <div class="panel">
-    <h2>示範情境（一鍵切換）</h2>
-    <div class="row" id="presets"></div>
-  </div>
-
-  <div class="panel">
     <h2>族群情境（加權評分）</h2>
     <div class="row" id="scenarios"></div>
     <div id="scen-card"></div>
-    <div class="note">點情境標籤啟用該情境的加權評分排名，再點一次取消。評分是相對排名輔助（各因子在符合情境的 ETF 內以百分位計分），高分不代表適合買進，不構成投資建議。情境可與下方篩選條件、示範情境疊加。</div>
+    <div class="note">點情境標籤啟用該情境的加權評分排名，再點一次取消。評分是相對排名輔助（各因子在符合情境的 ETF 內以百分位計分），高分不代表適合買進，不構成投資建議。情境可與下方篩選條件疊加。</div>
   </div>
 
   <div class="panel">
@@ -249,23 +243,9 @@ const SCENARIOS = [
    note:"主題型 ETF 波動大、產業集中，留意追高風險。名稱規則：含 AI／半導體／科技／電子等關鍵字。"},
 ];
 const TAGS = ["全部","高息","主動式","債券","美國","槓桿","反向"];
-const PRESETS = [
-  {name:"大規模低費用", desc:"規模 ≥ 100 億，費用由低到高",
-   apply(s){ s.size=100; s.sortKey="expensePct"; s.sortDir=1; s.excl=true; }},
-  {name:"高殖利率", desc:"殖利率 ≥ 4%＋成交量 ≥ 1 萬張",
-   apply(s){ s.yield=4; s.vol=10000; s.sortKey="yieldPct"; s.sortDir=-1; s.excl=true; }},
-  {name:"折溢價接近 0", desc:"|折溢價| ≤ 0.5%",
-   apply(s){ s.premMin=-0.5; s.premMax=0.5; s.sortKey="tradeValue100M"; s.sortDir=-1; s.excl=true; }},
-  {name:"成交值前 10 名", desc:"依成交值排序取前 10",
-   apply(s){ s.limit=10; s.sortKey="tradeValue100M"; s.sortDir=-1; s.excl=false; }},
-  {name:"高股息＋量 ≥ 1 萬張", desc:"高息標籤＋成交量門檻",
-   apply(s){ s.tag="高息"; s.vol=10000; s.sortKey="tradeValue100M"; s.sortDir=-1; s.excl=true; }},
-  {name:"全部 ETF", desc:"含槓桿與反向",
-   apply(s){ s.excl=false; s.sortKey="tradeValue100M"; s.sortDir=-1; }},
-];
 let ALL = [], META = null, LIVE = null;
 const state = {kw:"", market:"", tag:"全部", excl:true, vol:null, size:null, yield:null,
-               exp:null, premMin:null, premMax:null, sortKey:"tradeValue100M", sortDir:-1, limit:null, scenario:null};
+               exp:null, premMin:null, premMax:null, sortKey:"tradeValue100M", sortDir:-1, scenario:null};
 
 function anchorDate(){
   const cd = LIVE ? LIVE.dates : (META.closeDates||{});
@@ -463,7 +443,6 @@ function render(){
   if (scenRows){
     [...rows].sort((a,b)=>(b._score??-1)-(a._score??-1)).forEach((r,i)=>rankOf.set(r,i+1));
   }
-  if (state.limit) rows = rows.slice(0, state.limit);
   const maxTV = Math.max(1, ...ALL.map(r=>r.tradeValue100M||0));
   $("tbody").innerHTML = rows.map((r,i)=>{
     const diff = (r.premiumPct!=null && r.nav!=null && r.close!=null) ? (r.close-r.nav) : null;
@@ -527,7 +506,7 @@ function syncControls(){
 }
 
 function resetState(){
-  Object.assign(state,{kw:"",market:"",tag:"全部",excl:true,vol:null,size:null,yield:null,exp:null,premMin:null,premMax:null,sortKey:"tradeValue100M",sortDir:-1,limit:null,scenario:null});
+  Object.assign(state,{kw:"",market:"",tag:"全部",excl:true,vol:null,size:null,yield:null,exp:null,premMin:null,premMax:null,sortKey:"tradeValue100M",sortDir:-1,scenario:null});
 }
 
 function bind(){
@@ -540,20 +519,16 @@ function bind(){
     } else {
       state.scenario=sc.name;
       if (sc.unexcl) state.excl=false;
-      state.sortKey="score"; state.sortDir=-1; state.limit=null;
+      state.sortKey="score"; state.sortDir=-1;
     }
     syncControls(); renderHead(); render();
   });
-  $("presets").innerHTML = PRESETS.map((p,i)=>`<button class="preset" data-i="${i}" title="${p.desc}">${p.name}</button>`).join("");
-  document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{
-    resetState(); PRESETS[+b.dataset.i].apply(state); syncControls(); renderHead(); render();
-  });
   $("tags").innerHTML = TAGS.map(t=>`<button class="chip${t==="全部"?" on":""}" data-tag="${t}">${t}</button>`).join("");
-  document.querySelectorAll("#tags .chip").forEach(ch=>ch.onclick=()=>{ state.tag=ch.dataset.tag; state.limit=null; syncControls(); render(); });
-  $("kw").oninput = e=>{ state.kw=e.target.value.trim(); state.limit=null; render(); };
+  document.querySelectorAll("#tags .chip").forEach(ch=>ch.onclick=()=>{ state.tag=ch.dataset.tag; syncControls(); render(); });
+  $("kw").oninput = e=>{ state.kw=e.target.value.trim(); render(); };
   $("market").onchange = e=>{ state.market=e.target.value; render(); };
   $("excl").onchange = e=>{ state.excl=e.target.checked; render(); };
-  const bindNum = (id,key)=>{ $(id).oninput=e=>{ state[key]=numOrNull(e.target); state.limit=null; render(); }; };
+  const bindNum = (id,key)=>{ $(id).oninput=e=>{ state[key]=numOrNull(e.target); render(); }; };
   bindNum("f-vol","vol"); bindNum("f-size","size"); bindNum("f-yield","yield");
   bindNum("f-exp","exp"); bindNum("f-prem-min","premMin"); bindNum("f-prem-max","premMax");
   $("sortkey").onchange = e=>{ state.sortKey=e.target.value; renderHead(); render(); };
