@@ -4,10 +4,9 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-# 週一～週五 台灣時間 15:00～18:55 每 5 分鐘一次（Cloudflare 用 UTC，台灣 = UTC+8）
-# 每次做一小段，做完推播 Telegram；當天其餘觸發不做事
+# 電腦每天晚上算完會上傳雷達結果；Worker 每天早上 08:00（台灣，UTC 00:00）只做一次：有新結果就推播 Telegram
 [triggers]
-crons = ["*/5 7-10 * * 1-5"]
+crons = ["0 0 * * 2-6"]
 
 [[d1_databases]]
 binding = "DB"

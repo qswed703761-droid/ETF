@@ -114,7 +114,7 @@ export async function tick(env, { force = false } = {}) {
   }
   try {
     if (run.stage === "divs") {
-      const js = await getJson(`${TWSE}/exchangeReport/TWT49U?response=json&strDate=${compact(addDays(today, -45))}&endDate=${compact(today)}`);
+      const js = await getJson(`${TWSE}/exchangeReport/TWT49U?response=json&startDate=${compact(addDays(today, -45))}&endDate=${compact(today)}`);
       const rows = parseTwt49u(js, CODES);
       if (rows.length) await env.DB.batch(rows.map(r => env.DB.prepare("INSERT OR REPLACE INTO divs (code, d, preclose, value, kind) VALUES (?,?,?,?,?)").bind(...r)));
       await setRun(env, today, { stage: "screener" });
@@ -252,6 +252,54 @@ async function stageNotify(env, today) {
   return ok ? "已推播" : `Telegram 傳送失敗（第 ${tries} 次）`;
 }
 
+// ---------------------------------------------------------------- 電腦上傳 + 每天一次推播
+// 全部 ETF 的雷達在電腦上算（radar/local/run.mjs），算完 POST 到 /api/radar-upload。
+// Worker 每天早上 08:00（台灣）只做一件事：有新上傳的結果就推播；電腦昨晚沒跑就推播提醒。
+async function ensureTables(env) {
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS levels (code TEXT PRIMARY KEY, name TEXT, label TEXT, score INTEGER, z REAL, cur REAL, latest TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS uploads (day TEXT PRIMARY KEY, uploaded_at TEXT, notified_at TEXT, n INTEGER, msg TEXT, problems TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)"),
+  ]);
+}
+
+/** body: { day, ranOn, levels:[[code,name,label,score,z,cur,latest]], radar:[{code,name,kind,latest,score,label,z,cur,data}], msg, problems:[] } */
+async function radarUpload(env, b) {
+  await ensureTables(env);
+  const now = new Date().toISOString(), ranOn = b.ranOn || isoDay(twNow());
+  const stmts = [env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('last_run', ?)").bind(ranOn)];
+  if (b.day && Array.isArray(b.levels) && b.levels.length) {
+    for (const l of b.levels) stmts.push(env.DB.prepare("INSERT OR REPLACE INTO levels (code, name, label, score, z, cur, latest) VALUES (?,?,?,?,?,?,?)").bind(...l));
+    for (const r of b.radar || []) stmts.push(env.DB.prepare("INSERT OR REPLACE INTO radar (code, data, latest, name, kind, score, label, z, cur, at) VALUES (?,?,?,?,?,?,?,?,?,?)")
+      .bind(r.code, JSON.stringify(r.data), r.latest, r.name, r.kind, r.score, r.label, r.z, r.cur, now));
+    stmts.push(env.DB.prepare(`INSERT INTO uploads (day, uploaded_at, n, msg, problems) VALUES (?,?,?,?,?)
+      ON CONFLICT(day) DO UPDATE SET uploaded_at=excluded.uploaded_at, n=excluded.n, msg=excluded.msg, problems=excluded.problems`)
+      .bind(b.day, now, b.levels.length, b.msg || "", JSON.stringify((b.problems || []).slice(0, 60))));
+  }
+  for (let i = 0; i < stmts.length; i += 400) await env.DB.batch(stmts.slice(i, i + 400));
+  return Response.json({ ok: true, day: b.day || null, levels: (b.levels || []).length, radar: (b.radar || []).length });
+}
+
+export async function dailyPush(env, { force = false } = {}) {
+  await ensureTables(env);
+  const up = await env.DB.prepare("SELECT * FROM uploads ORDER BY day DESC LIMIT 1").first();
+  const lastRun = (await env.DB.prepare("SELECT v FROM meta WHERE k='last_run'").first())?.v || "";
+  const today = isoDay(twNow()), yesterday = addDays(today, -1);
+  if (up && (!up.notified_at || force)) {
+    const rows = (await env.DB.prepare("SELECT code, name, kind, score, label, z, cur, latest FROM radar").all()).results;
+    const nLv = (await env.DB.prepare("SELECT COUNT(*) n FROM levels").first()).n;
+    const run = { msg: `共算出 ${nLv} 檔 ETF 的罕見度（篩選器「罕見」欄）` };
+    const ok = env.TG_ENABLED === "0" ? true : await tgSend(env, dailyText(env, up.day, run, rows, JSON.parse(up.problems || "[]").length ? [`${JSON.parse(up.problems).length} 檔算不出來（資料不足或除息資料對不上）`] : []));
+    if (ok) await env.DB.prepare("UPDATE uploads SET notified_at=? WHERE day=?").bind(new Date().toISOString(), up.day).run();
+    return ok ? `已推播 ${up.day}` : "Telegram 傳送失敗";
+  }
+  if (lastRun < yesterday) {
+    const ok = env.TG_ENABLED === "0" ? true : await tgSend(env, `⚠️ <b>ETF 雷達昨晚沒有更新</b>\n電腦最後一次上傳是 ${esc(lastRun || "從未")}，請開機後執行 radar\\local\\run.bat 補跑。`);
+    return ok ? "已推播（昨晚沒更新提醒）" : "Telegram 傳送失敗";
+  }
+  return "沒有新資料（休市日），不推播";
+}
+
 // ---------------------------------------------------------------- Telegram
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pc = (x) => (x > 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
@@ -353,7 +401,7 @@ export default {
   async scheduled(event, env, ctx) {
     if (env.TWSE_BASE) TWSE = env.TWSE_BASE;
     if (env.OPENAPI_BASE) OPENAPI = env.OPENAPI_BASE;
-    try { console.log(await tick(env)); } catch (e) { console.log("排程失敗：" + (e.stack || e)); }
+    try { console.log(await dailyPush(env)); } catch (e) { console.log("排程失敗：" + (e.stack || e)); }
   },
 
   async fetch(req, env, ctx) {
@@ -364,7 +412,9 @@ export default {
     if (url.pathname === "/api/radar-levels") {
       const cors = { "access-control-allow-origin": "*", "cache-control": "public, max-age=300" };
       if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors, "access-control-allow-methods": "GET" } });
-      const rs = (await env.DB.prepare("SELECT code, label, score, z, latest FROM radar").all()).results;
+      await ensureTables(env);
+      // levels（電腦上傳的全部 ETF）優先，沒有的再用雷達 14 檔的資料補
+      const rs = (await env.DB.prepare("SELECT code, label, score, z, latest FROM radar UNION ALL SELECT code, label, score, z, latest FROM levels").all()).results;
       return Response.json({ levels: Object.fromEntries(rs.map(r => [r.code, { label: r.label, score: r.score, z: r.z, latest: r.latest }])) }, { headers: cors });
     }
     if (!authed(env, url, req)) return new Response("需要 key：第一次請用 /?key=你設定的 ADMIN_KEY 開啟", { status: 401, headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -373,6 +423,8 @@ export default {
       if (url.pathname === "/") res = await statusPage(env);
       else if (url.pathname === "/radar") res = await radarPage(env);
       else if (url.pathname === "/screener") res = await screenerPage(env);
+      else if (url.pathname === "/api/radar-upload" && req.method === "POST") res = await radarUpload(env, await req.json());
+      else if (url.pathname === "/api/push-now") res = Response.json({ result: await dailyPush(env, { force: url.searchParams.get("force") === "1" }) });
       else if (url.pathname === "/run") {
         const msg = await tick(env, { force: url.searchParams.get("force") === "1" });
         res = page("執行", `<p>${esc(msg)}</p><p><a class="btn" href="/run">繼續下一段</a><a class="btn" href="/">回狀態頁</a></p>
