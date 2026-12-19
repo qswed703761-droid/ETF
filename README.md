@@ -96,9 +96,15 @@ README.md
 
 本工具僅供資訊整理與學習使用，所有數字以官方公布為準，投資前請自行查證並評估風險；本工具不構成任何投資建議或買賣推薦。
 
-## ETF 回檔加碼雷達（Cloudflare Worker）
+## ETF 回檔加碼雷達（電腦計算 + Cloudflare Worker）
 
-另有一套部署在 Cloudflare 的「回檔加碼雷達」（`etf-tools` Worker + D1），每個交易日收盤後自動抓證交所資料、算雷達並推播 Telegram，跟上面的篩選器是兩個獨立的東西：
+另有一套「回檔加碼雷達」，跟上面的篩選器是兩個獨立的東西，但篩選器的「罕見」欄吃它的結果：
 
-- `cloudflare/`：Worker 原始碼與部署說明（見 `cloudflare/README.md`）
-- `radar/`、`screener/`：雷達與舊版選股器的資料與頁面樣板（Worker 打包時會用到）
+- **電腦負責算**（`radar/local/run.mjs`、`run.bat`）：每週一到週五 19:00 由 Windows 工作排程器「ETF雷達每日計算」執行。
+  抓規模 ≥ 1000 億的 ETF（加上原本固定的 14 檔）的歷史價格與除息資料，算出「近 10 日回檔在自身歷史有多罕見」，上傳到 Worker。
+  門檻可用 `--min-size` 改；歷史價格快取在 `radar/cache/`（不進 git），已抓完的月份不會重抓。
+- **Worker 每天只做一次**（`cloudflare/`）：週二到週六早上 08:00（台灣）檢查有沒有新結果，有就推播 Telegram；
+  昨晚電腦沒上傳會推「昨晚沒更新」提醒；休市日不打擾。另外提供公開唯讀的 `/api/radar-levels` 給篩選器使用。
+- `radar/`、`screener/`：雷達的歷史資料與頁面樣板（Worker 打包時用到）。
+
+手動補跑：在 `D:\ETF` 執行 `node radar/local/run.mjs`（`--no-upload` 只算不傳、`--max-minutes N` 限制抓資料時間）。
