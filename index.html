@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣 ETF 篩選器（進階版）</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#30363d;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#f5c518; --up:#ff4d4f; --down:#2ecc71;
+    --chip:#21262d; --chip-on:#f5c518;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:16px}
+  h1{font-size:22px;margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .databar{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
+  .databar b{color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+  .stat .v{font-size:24px;font-weight:700}
+  .stat .k{color:var(--muted);font-size:12px;margin-top:2px}
+  .stat .v.up{color:var(--up)} .stat .v.down{color:var(--down)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .row:last-child{margin-bottom:0}
+  label{font-size:13px;color:var(--muted)}
+  input[type=text],input[type=number],select{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 10px;font-size:14px}
+  input[type=text]{min-width:220px}
+  input[type=number]{width:96px}
+  button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.preset{border-color:#5a4a12;background:#2a230d}
+  .chip{background:var(--chip);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--chip-on);color:#111;border-color:var(--chip-on);font-weight:700}
+  .summary{font-size:14px;margin:6px 0 10px}
+  .summary b{color:var(--accent)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:1080px;font-size:13.5px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:right}
+  th{background:var(--panel2);cursor:pointer;user-select:none;position:sticky;top:0}
+  th:hover{color:var(--accent)}
+  th.l,td.l{text-align:left}
+  .code{font-weight:700}
+  .badge{display:inline-block;font-size:11px;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+  .badge.twse{background:#1f3a5f;color:#9ecbff}
+  .badge.tpex{background:#3a2b5f;color:#d2b6ff}
+  .cat{color:var(--muted);font-size:11px}
+  .bar{height:4px;background:var(--accent);border-radius:2px;margin-top:4px;min-width:2px}
+  .up{color:var(--up)} .down{color:var(--down)} .dash{color:var(--muted)}
+  .note{color:var(--muted);font-size:12.5px;line-height:1.8}
+  .note b{color:var(--text)}
+  .src{font-size:12.5px;line-height:1.9;color:var(--muted)}
+  .src b{color:var(--text)}
+  a{color:#9ecbff}
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} input[type=text]{min-width:160px;flex:1} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>台灣 ETF 篩選器（進階版）</h1>
+  <div class="sub">上市＋上櫃 ETF，條件自己設：規模、殖利率、費用、折溢價、成交量。官方資料為最新公布快照，非盤中即時；不構成投資建議。</div>
+
+  <div class="databar" id="databar">資料載入中…</div>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="st-total">—</div><div class="k">ETF 檔數（上市／上櫃）</div></div>
+    <div class="stat"><div class="v up" id="st-up">—</div><div class="k">上漲</div></div>
+    <div class="stat"><div class="v down" id="st-down">—</div><div class="k">下跌</div></div>
+    <div class="stat"><div class="v" id="st-value">—</div><div class="k">總成交值（億元）</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>示範情境（一鍵切換）</h2>
+    <div class="row" id="presets"></div>
+  </div>
+
+  <div class="panel">
+    <h2>篩選條件</h2>
+    <div class="row">
+      <label>關鍵字</label>
+      <input type="text" id="kw" placeholder="代號或名稱，例如 0050、高息、主動">
+      <label>市場</label>
+      <select id="market">
+        <option value="">全部市場</option>
+        <option value="TWSE">上市</option>
+        <option value="TPEx">上櫃</option>
+      </select>
+      <label><input type="checkbox" id="excl" checked> 排除槓桿／反向</label>
+      <button id="reset">清除條件</button>
+    </div>
+    <div class="row" id="tags"></div>
+    <div class="row">
+      <label>成交量 ≥ <input type="number" id="f-vol" placeholder="張"></label>
+      <label>規模 ≥ <input type="number" id="f-size" placeholder="億元"></label>
+      <label>殖利率 ≥ <input type="number" id="f-yield" step="0.1" placeholder="%"></label>
+      <label>費用 ≤ <input type="number" id="f-exp" step="0.05" placeholder="%"></label>
+      <label>折溢價介於 <input type="number" id="f-prem-min" step="0.1" placeholder="最小%"> ～ <input type="number" id="f-prem-max" step="0.1" placeholder="最大%"></label>
+    </div>
+    <div class="row">
+      <label>排序</label>
+      <select id="sortkey">
+        <option value="tradeValue100M">成交值</option>
+        <option value="volumeLots">成交量</option>
+        <option value="changePct">漲跌幅</option>
+        <option value="close">收盤</option>
+        <option value="premiumPct">折溢價</option>
+        <option value="fundSize100M">規模</option>
+        <option value="yieldPct">殖利率</option>
+        <option value="expensePct">費用</option>
+      </select>
+      <button id="sortdir">大 → 小</button>
+      <span class="note">也可點表格欄位標題排序，再點一次換方向。欄位顯示「—」代表來源沒有該檔資料，設門檻時會被排除。</span>
+    </div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h2>怎麼看篩選結果</h2>
+    <div class="note">
+      <b>排名第一不代表就能買。</b>篩選只是把符合條件的 ETF 排出來，買不買還要看你的資金用途、持有期間與風險承受度。本頁數字為市場事實，不構成投資建議。<br>
+      <b>規模</b>：基金規模太小，流動性差、買賣價差大，極端情況有下市清算風險；規模大通常交易較活絡，但不代表報酬好。<br>
+      <b>殖利率</b>：近 12 個月配息 ÷ 收盤價。殖利率高不代表總報酬好，要看配息來源（股息、資本利得或收益平準金）與淨值變化，配息後淨值會下降。<br>
+      <b>費用</b>：總費用率是每年從基金資產扣除的成本，長期持有時費用差距會累積侵蝕報酬；但低費用不保證績效。<br>
+      <b>折溢價</b>：市價相對預估淨值的差距。溢價過高買進等於多付錢，折價過大也可能反映流動性或成分股停牌等問題。本頁只在淨值與收盤同日時計算折溢價，日期不同顯示「—」。<br>
+      <b>成交量</b>：量太低進出困難、價差大；量大不代表方向正確，槓桿與反向 ETF 有每日重置的複利耗損，不適合長期持有。<br>
+      <b>分類規則</b>：高息（名稱含高股息／高息／優息／股息）、主動式（名稱含主動）、債券（名稱含債或代號結尾 B）、美國（名稱含 S&amp;P／標普／NASDAQ／美國等）、槓桿（名稱含正2／正向／槓桿或代號結尾 L）、反向（名稱含反1／反向或代號結尾 R），其餘依名稱分台股／海外。
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>資料來源與覆蓋率</h2>
+    <div class="src" id="sources">載入中…</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const COLS = [
+  {key:"code", label:"代號／名稱", left:true},
+  {key:"close", label:"收盤"},
+  {key:"nav", label:"預估淨值"},
+  {key:"premiumPct", label:"差額（折溢價）"},
+  {key:"changePct", label:"漲跌幅"},
+  {key:"volumeLots", label:"成交量（張）"},
+  {key:"tradeValue100M", label:"成交值（億）"},
+  {key:"fundSize100M", label:"規模（億）"},
+  {key:"yieldPct", label:"殖利率"},
+  {key:"expensePct", label:"費用"},
+];
+const TAGS = ["全部","高息","主動式","債券","美國","槓桿","反向"];
+const PRESETS = [
+  {name:"大規模低費用", desc:"規模 ≥ 100 億，費用由低到高",
+   apply(s){ s.size=100; s.sortKey="expensePct"; s.sortDir=1; s.excl=true; }},
+  {name:"高殖利率", desc:"殖利率 ≥ 4%＋成交量 ≥ 1 萬張",
+   apply(s){ s.yield=4; s.vol=10000; s.sortKey="yieldPct"; s.sortDir=-1; s.excl=true; }},
+  {name:"折溢價接近 0", desc:"|折溢價| ≤ 0.5%",
+   apply(s){ s.premMin=-0.5; s.premMax=0.5; s.sortKey="tradeValue100M"; s.sortDir=-1; s.excl=true; }},
+  {name:"成交值前 10 名", desc:"依成交值排序取前 10",
+   apply(s){ s.limit=10; s.sortKey="tradeValue100M"; s.sortDir=-1; s.excl=false; }},
+  {name:"高股息＋量 ≥ 1 萬張", desc:"高息標籤＋成交量門檻",
+   apply(s){ s.tag="高息"; s.vol=10000; s.sortKey="tradeValue100M"; s.sortDir=-1; s.excl=true; }},
+  {name:"全部 ETF", desc:"含槓桿與反向",
+   apply(s){ s.excl=false; s.sortKey="tradeValue100M"; s.sortDir=-1; }},
+];
+let ALL = [], META = null, LIVE = null;
+const state = {kw:"", market:"", tag:"全部", excl:true, vol:null, size:null, yield:null,
+               exp:null, premMin:null, premMax:null, sortKey:"tradeValue100M", sortDir:-1, limit:null};
+
+const $ = id => document.getElementById(id);
+const fmt = (v, d=2) => v==null ? '<span class="dash">—</span>' : Number(v).toLocaleString("zh-TW",{minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtInt = v => v==null ? '<span class="dash">—</span>' : Math.round(v).toLocaleString("zh-TW");
+const signed = (v, suffix="") => {
+  if (v==null) return '<span class="dash">—</span>';
+  const cls = v>0 ? "up" : (v<0 ? "down" : "");
+  return `<span class="${cls}">${v>0?"+":""}${Number(v).toFixed(2)}${suffix}</span>`;
+};
+const numOrNull = el => { const v = parseFloat(el.value); return isNaN(v) ? null : v; };
+
+function rocToIso(d){
+  const s = String(d||"").replace(/[^0-9]/g,"");
+  if (s.length===7) return `${parseInt(s.slice(0,3))+1911}-${s.slice(3,5)}-${s.slice(5,7)}`;
+  if (s.length===8) return `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
+  return null;
+}
+const toNum = v => { const n = parseFloat(String(v??"").replace(/,/g,"")); return isNaN(n)?null:n; };
+
+async function tryLiveQuotes(){
+  // 嘗試即時抓官方 OpenAPI 行情；CORS 或網路失敗時回 null，改用內建快照。
+  try{
+    const [tw, tp] = await Promise.all([
+      fetch("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL").then(r=>{if(!r.ok)throw 0;return r.json()}),
+      fetch("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes").then(r=>{if(!r.ok)throw 0;return r.json()}),
+    ]);
+    const map = {};
+    const dates = {};
+    for (const r of tw){
+      const code = String(r.Code||"").trim(); if(!code.startsWith("00")) continue;
+      const close=toNum(r.ClosingPrice), chg=toNum(r.Change);
+      const prev=(close!=null&&chg!=null)?close-chg:null;
+      map[code]={market:"TWSE",date:rocToIso(r.Date),open:toNum(r.OpeningPrice),high:toNum(r.HighestPrice),low:toNum(r.LowestPrice),close,change:chg,
+        changePct:(prev&&chg!=null)?Math.round(chg/prev*10000)/100:null,
+        volumeLots:toNum(r.TradeVolume)!=null?Math.round(toNum(r.TradeVolume)/1000):null,
+        tradeValue100M:toNum(r.TradeValue)!=null?Math.round(toNum(r.TradeValue)/1e6)/100:null};
+      dates.TWSE=map[code].date;
+    }
+    for (const r of tp){
+      const code = String(r.SecuritiesCompanyCode||r.Code||"").trim(); if(!code.startsWith("00")) continue;
+      const close=toNum(r.Close), chg=toNum(r.Change);
+      const prev=(close!=null&&chg!=null)?close-chg:null;
+      map[code]={market:"TPEx",date:rocToIso(r.Date),open:toNum(r.Open),high:toNum(r.High),low:toNum(r.Low),close,change:chg,
+        changePct:(prev&&chg!=null)?Math.round(chg/prev*10000)/100:null,
+        volumeLots:toNum(r.TradingShares)!=null?Math.round(toNum(r.TradingShares)/1000):null,
+        tradeValue100M:toNum(r.TransactionAmount)!=null?Math.round(toNum(r.TransactionAmount)/1e6)/100:null};
+      dates.TPEx=map[code].date;
+    }
+    if (!Object.keys(map).length) return null;
+    return {map, dates};
+  }catch(e){ return null; }
+}
+
+function mergeLive(){
+  if (!LIVE) return;
+  for (const r of ALL){
+    const q = LIVE.map[r.code];
+    if (!q) continue;
+    Object.assign(r, q);
+    // 即時行情套用後重算殖利率與折溢價（口徑與快照相同）
+    r.yieldPct = (r.dist12m!=null && r.close) ? Math.round(r.dist12m/r.close*10000)/100 : r.yieldPct;
+    r.premiumPct = (r.nav && r.close && r.navDate && r.navDate===LIVE.dates[r.market])
+      ? Math.round((r.close-r.nav)/r.nav*10000)/100 : null;
+  }
+}
+
+function renderMeta(){
+  const cd = LIVE ? LIVE.dates : (META.closeDates||{});
+  const src = LIVE ? "即時抓取官方 OpenAPI 行情（規模／費用／配息仍用內建快照）" : "內建快照 data/etfs.json（即時抓取失敗或 CORS 受限）";
+  $("databar").innerHTML =
+    `資料來源：<b>${src}</b><br>` +
+    `上市收盤：<b>${cd.TWSE||"—"}</b>　上櫃收盤：<b>${cd.TPEx||"—"}</b>　預估淨值日期：<b>${META.fields.nav.date||"—"}</b>　快照產生時間：${META.generatedAt||"—"}<br>` +
+    `折溢價只在淨值與收盤同日時計算，目前可算 <b>${ALL.filter(r=>r.premiumPct!=null).length}／${ALL.length}</b> 檔，其餘顯示「—」。`;
+  const f = META.fields;
+  const line = (name, x) => `<b>${name}</b>：${x.source}（日期 ${typeof x.date==="object"?JSON.stringify(x.date):(x.date??"—")}，覆蓋 ${x.coverage}／${META.counts.total} 檔）<br>`;
+  $("sources").innerHTML =
+    line("行情", f.quotes) + line("預估淨值", f.nav) + line("折溢價", f.premiumPct) +
+    line("規模", f.fundSize100M) + line("殖利率", f.yieldPct) + line("費用", f.expensePct) +
+    (META.notes&&META.notes.length ? `<b>注意</b>：${META.notes.join("；")}<br>` : "") +
+    `官方文件：<a href="https://openapi.twse.com.tw/" target="_blank" rel="noopener">TWSE OpenAPI</a>、<a href="https://www.tpex.org.tw/openapi/" target="_blank" rel="noopener">TPEx OpenAPI</a>。更新資料請執行 <code>python3 scripts/update_data.py</code>。`;
+}
+
+function renderStats(){
+  const up = ALL.filter(r=>r.changePct>0).length, down = ALL.filter(r=>r.changePct<0).length;
+  const tv = ALL.reduce((s,r)=>s+(r.tradeValue100M||0),0);
+  $("st-total").textContent = `${ALL.length}（${ALL.filter(r=>r.market==="TWSE").length}／${ALL.filter(r=>r.market==="TPEx").length}）`;
+  $("st-up").textContent = up; $("st-down").textContent = down;
+  $("st-value").textContent = tv.toLocaleString("zh-TW",{maximumFractionDigits:0});
+}
+
+function pass(r){
+  if (state.kw && !(r.code.includes(state.kw) || r.name.includes(state.kw))) return false;
+  if (state.market && r.market!==state.market) return false;
+  if (state.tag!=="全部" && !r.categories.includes(state.tag)) return false;
+  if (state.excl && (r.categories.includes("槓桿")||r.categories.includes("反向"))) return false;
+  if (state.vol!=null && !(r.volumeLots!=null && r.volumeLots>=state.vol)) return false;
+  if (state.size!=null && !(r.fundSize100M!=null && r.fundSize100M>=state.size)) return false;
+  if (state.yield!=null && !(r.yieldPct!=null && r.yieldPct>=state.yield)) return false;
+  if (state.exp!=null && !(r.expensePct!=null && r.expensePct<=state.exp)) return false;
+  if (state.premMin!=null && !(r.premiumPct!=null && r.premiumPct>=state.premMin)) return false;
+  if (state.premMax!=null && !(r.premiumPct!=null && r.premiumPct<=state.premMax)) return false;
+  return true;
+}
+
+function render(){
+  let rows = ALL.filter(pass);
+  const k = state.sortKey, dir = state.sortDir;
+  rows.sort((a,b)=>{
+    const va=a[k], vb=b[k];
+    if (va==null && vb==null) return 0;
+    if (va==null) return 1;           // 缺值永遠排最後
+    if (vb==null) return -1;
+    return (va-vb)*dir;
+  });
+  if (state.limit) rows = rows.slice(0, state.limit);
+  const maxTV = Math.max(1, ...ALL.map(r=>r.tradeValue100M||0));
+  $("tbody").innerHTML = rows.map((r,i)=>{
+    const diff = (r.premiumPct!=null && r.nav!=null && r.close!=null) ? (r.close-r.nav) : null;
+    const premCell = r.premiumPct!=null
+      ? `${signed(diff)}<br><small>${signed(r.premiumPct,"%")}</small>`
+      : `<span class="dash" title="淨值日期與收盤日期不同，或無淨值資料">—</span>`;
+    return `<tr>
+      <td class="l"><span class="code">${r.code}</span> ${r.name}<span class="badge ${r.market==="TWSE"?"twse":"tpex"}">${r.market==="TWSE"?"上市":"上櫃"}</span>
+        <div class="cat">${r.categories.join("・")}</div>
+        <div class="bar" style="width:${Math.max(2,(r.tradeValue100M||0)/maxTV*100)}%"></div></td>
+      <td>${fmt(r.close)}</td>
+      <td>${fmt(r.nav)}</td>
+      <td>${premCell}</td>
+      <td>${signed(r.changePct,"%")}</td>
+      <td>${fmtInt(r.volumeLots)}</td>
+      <td>${fmt(r.tradeValue100M)}</td>
+      <td>${fmt(r.fundSize100M,1)}</td>
+      <td>${r.yieldPct==null?'<span class="dash">—</span>':fmt(r.yieldPct)+"%"}</td>
+      <td>${r.expensePct==null?'<span class="dash">—</span>':fmt(r.expensePct)+"%"}</td>
+    </tr>`;
+  }).join("");
+  const first = rows[0];
+  $("summary").innerHTML = rows.length
+    ? `符合 <b>${rows.length}</b> 檔，排第一的是 <b>${first.code} ${first.name}</b>（成交值 ${fmt(first.tradeValue100M)} 億）。點欄位標題可以排序，再點一次換方向；排名第一不代表就能買。`
+    : `符合 <b>0</b> 檔，請放寬條件（欄位為「—」的 ETF 無法通過該欄位門檻）。`;
+}
+
+function renderHead(){
+  $("thead").innerHTML = COLS.map(c=>{
+    const arrow = state.sortKey===c.key ? (state.sortDir<0?" ▼":" ▲") : "";
+    return `<th class="${c.left?"l":""}" data-key="${c.key}">${c.label}${arrow}</th>`;
+  }).join("");
+  document.querySelectorAll("#thead th").forEach(th=>{
+    th.onclick = ()=>{
+      const k = th.dataset.key;
+      if (k==="code") return;
+      if (state.sortKey===k) state.sortDir*=-1; else { state.sortKey=k; state.sortDir=-1; }
+      syncControls(); renderHead(); render();
+    };
+  });
+}
+
+function syncControls(){
+  $("kw").value = state.kw; $("market").value = state.market; $("excl").checked = state.excl;
+  $("f-vol").value = state.vol??""; $("f-size").value = state.size??"";
+  $("f-yield").value = state.yield??""; $("f-exp").value = state.exp??"";
+  $("f-prem-min").value = state.premMin??""; $("f-prem-max").value = state.premMax??"";
+  $("sortkey").value = state.sortKey;
+  $("sortdir").textContent = state.sortDir<0 ? "大 → 小" : "小 → 大";
+  document.querySelectorAll("#tags .chip").forEach(ch=>ch.classList.toggle("on", ch.dataset.tag===state.tag));
+}
+
+function resetState(){
+  Object.assign(state,{kw:"",market:"",tag:"全部",excl:true,vol:null,size:null,yield:null,exp:null,premMin:null,premMax:null,sortKey:"tradeValue100M",sortDir:-1,limit:null});
+}
+
+function bind(){
+  $("presets").innerHTML = PRESETS.map((p,i)=>`<button class="preset" data-i="${i}" title="${p.desc}">${p.name}</button>`).join("");
+  document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{
+    resetState(); PRESETS[+b.dataset.i].apply(state); syncControls(); renderHead(); render();
+  });
+  $("tags").innerHTML = TAGS.map(t=>`<button class="chip${t==="全部"?" on":""}" data-tag="${t}">${t}</button>`).join("");
+  document.querySelectorAll("#tags .chip").forEach(ch=>ch.onclick=()=>{ state.tag=ch.dataset.tag; state.limit=null; syncControls(); render(); });
+  $("kw").oninput = e=>{ state.kw=e.target.value.trim(); state.limit=null; render(); };
+  $("market").onchange = e=>{ state.market=e.target.value; render(); };
+  $("excl").onchange = e=>{ state.excl=e.target.checked; render(); };
+  const bindNum = (id,key)=>{ $(id).oninput=e=>{ state[key]=numOrNull(e.target); state.limit=null; render(); }; };
+  bindNum("f-vol","vol"); bindNum("f-size","size"); bindNum("f-yield","yield");
+  bindNum("f-exp","exp"); bindNum("f-prem-min","premMin"); bindNum("f-prem-max","premMax");
+  $("sortkey").onchange = e=>{ state.sortKey=e.target.value; renderHead(); render(); };
+  $("sortdir").onclick = ()=>{ state.sortDir*=-1; syncControls(); renderHead(); render(); };
+  $("reset").onclick = ()=>{ resetState(); syncControls(); renderHead(); render(); };
+}
+
+(async function init(){
+  try{
+    const res = await fetch("data/etfs.json");
+    if (!res.ok) throw new Error("etfs.json 載入失敗");
+    const data = await res.json();
+    META = data.meta; ALL = data.etfs;
+  }catch(e){
+    $("databar").textContent = "資料載入失敗：請用本機伺服器開啟（python3 -m http.server），或確認 data/etfs.json 存在。";
+    return;
+  }
+  LIVE = await tryLiveQuotes();
+  mergeLive();
+  bind(); syncControls(); renderMeta(); renderStats(); renderHead(); render();
+})();
+</script>
+</body>
+</html>
