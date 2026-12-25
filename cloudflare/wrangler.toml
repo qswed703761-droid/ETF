@@ -4,7 +4,8 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-# 電腦每天晚上算完會上傳雷達結果；Worker 每天早上 08:00（台灣，UTC 00:00）只做一次：有新結果就推播 Telegram
+# 電腦每個平日晚上算完會上傳雷達結果；Worker 週一到週五早上 08:00（台灣，UTC 00:00）只做一次：有新結果就推播 Telegram
+# 注意：Cloudflare 的星期編號是 1=週日，所以 2-6 是週一到週五
 [triggers]
 crons = ["0 0 * * 2-6"]
 

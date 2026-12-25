@@ -15,6 +15,7 @@
 //       /run 立即執行一段；/api/test-source 檢查連得到證交所；/api/test-telegram 送測試訊息
 
 import { compute, forPage, CODES, rocToIso } from "./radar.js";
+import { parseHolidays, FALLBACK } from "./holidays.js";
 import RADAR_TPL from "../../radar/template.html";
 import RADAR_JS from "../../radar/radar.js.txt";
 import SCREENER_TPL from "../../screener/template.html";
@@ -254,7 +255,7 @@ async function stageNotify(env, today) {
 
 // ---------------------------------------------------------------- 電腦上傳 + 每天一次推播
 // 全部 ETF 的雷達在電腦上算（radar/local/run.mjs），算完 POST 到 /api/radar-upload。
-// Worker 每天早上 08:00（台灣）只做一件事：有新上傳的結果就推播；電腦昨晚沒跑就推播提醒。
+// Worker 週一到週五早上 08:00（台灣）只做一件事：有新上傳的結果就推播；上一個交易日晚上電腦沒跑就推播提醒（週末、休市日不提醒）。
 async function ensureTables(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS levels (code TEXT PRIMARY KEY, name TEXT, label TEXT, score INTEGER, z REAL, cur REAL, latest TEXT)"),
@@ -280,11 +281,27 @@ async function radarUpload(env, b) {
   return Response.json({ ok: true, day: b.day || null, levels: (b.levels || []).length, radar: (b.radar || []).length });
 }
 
+const isWeekend = (iso) => [0, 6].includes(new Date(iso + "T00:00:00Z").getUTCDay()); // 0=週日、6=週六
+
+/** 某年度的台股休市日：先問證交所（成功就存進 D1），問不到用上次存的，再沒有用程式內建名單 */
+async function holidaysOf(env, year) {
+  const k = `holidays_${year}`;
+  try {
+    const list = parseHolidays(await getJson(`${TWSE}/rwd/zh/holidaySchedule/holidaySchedule?response=json&date=${year}0101`), year);
+    if (list.length) {
+      await env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)").bind(k, JSON.stringify(list)).run();
+      return list;
+    }
+  } catch (e) { console.log(`休市日查詢失敗（${year}）：${e.message || e}`); }
+  const saved = (await env.DB.prepare("SELECT v FROM meta WHERE k=?").bind(k).first())?.v;
+  return saved ? JSON.parse(saved) : FALLBACK[year] || [];
+}
+
 export async function dailyPush(env, { force = false } = {}) {
   await ensureTables(env);
   const up = await env.DB.prepare("SELECT * FROM uploads ORDER BY day DESC LIMIT 1").first();
   const lastRun = (await env.DB.prepare("SELECT v FROM meta WHERE k='last_run'").first())?.v || "";
-  const today = isoDay(twNow()), yesterday = addDays(today, -1);
+  const today = isoDay(twNow());
   if (up && (!up.notified_at || force)) {
     const rows = (await env.DB.prepare("SELECT code, name, kind, score, label, z, cur, latest FROM radar").all()).results;
     const nLv = (await env.DB.prepare("SELECT COUNT(*) n FROM levels").first()).n;
@@ -293,7 +310,16 @@ export async function dailyPush(env, { force = false } = {}) {
     if (ok) await env.DB.prepare("UPDATE uploads SET notified_at=? WHERE day=?").bind(new Date().toISOString(), up.day).run();
     return ok ? `已推播 ${up.day}` : "Telegram 傳送失敗";
   }
-  if (lastRun < yesterday) {
+  if (isWeekend(today)) return "週末沒開盤，不檢查電腦有沒有更新";
+  // 上一個平日晚上有跑就一定沒事，不用查休市日
+  let prevTradingDay = addDays(today, -1);
+  while (isWeekend(prevTradingDay)) prevTradingDay = addDays(prevTradingDay, -1);
+  if (lastRun >= prevTradingDay) return "沒有新資料（休市日），不推播";
+  const years = {};
+  const closed = async (d) => isWeekend(d) || (years[d.slice(0, 4)] ||= await holidaysOf(env, +d.slice(0, 4))).includes(d);
+  if (await closed(today)) return "今天休市，不檢查電腦有沒有更新";
+  while (await closed(prevTradingDay)) prevTradingDay = addDays(prevTradingDay, -1);
+  if (lastRun < prevTradingDay) {
     const ok = env.TG_ENABLED === "0" ? true : await tgSend(env, `⚠️ <b>ETF 雷達昨晚沒有更新</b>\n電腦最後一次上傳是 ${esc(lastRun || "從未")}，請開機後執行 radar\\local\\run.bat 補跑。`);
     return ok ? "已推播（昨晚沒更新提醒）" : "Telegram 傳送失敗";
   }
