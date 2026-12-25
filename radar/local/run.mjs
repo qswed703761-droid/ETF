@@ -285,6 +285,8 @@ const dist = {}; for (const l of levels) dist[l[2]] = (dist[l[2]] || 0) + 1; log
 // ---------------------------------------------------------------- 上傳
 if (NO_UPLOAD) { log("--no-upload：不上傳"); process.exit(0); }
 if (onlyCodes) { log("有指定 --codes：不上傳（避免蓋掉完整結果）"); process.exit(0); }
+// 證交所被擋或大半抓失敗時，手上可能是舊快取：不上傳，免得舊結果蓋掉新的
+if (blocked.TWSE || failed > fetched) { log("抓資料不完整（證交所被擋或多數失敗），不上傳"); process.exit(1); }
 if (!levels.length) { log("沒有算出任何結果，不上傳"); process.exit(1); }
 const key = (process.env.ETF_ADMIN_KEY || fs.readFileSync(KEY_FILE, "utf8")).trim();
 const res = await fetch(`${SITE}/api/radar-upload?key=${encodeURIComponent(key)}`, {

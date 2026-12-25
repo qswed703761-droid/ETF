@@ -1,0 +1,55 @@
+# 每個平日台灣時間約 19:07 在 GitHub 上跑（電腦不用開）：
+#   1. 算罕見度並上傳到 Worker（隔天 08:00 推播）  2. 更新 data/etfs.json  3. 部署篩選器網頁
+# 手動執行（Actions → daily → Run workflow）預設是「只測試」：只抓資料和計算，不上傳、不部署。
+# 需要的 secrets：ETF_ADMIN_KEY、CLOUDFLARE_API_TOKEN；variables：CLOUDFLARE_ACCOUNT_ID
+name: daily
+on:
+  schedule:
+    - cron: "7 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只測試（不上傳、不部署）"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: daily
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 歷史價格快取
+        uses: actions/cache@v4
+        with:
+          path: radar/cache
+          key: radar-cache-${{ github.run_id }}
+          restore-keys: radar-cache-
+      - name: 算罕見度
+        env:
+          ETF_ADMIN_KEY: ${{ secrets.ETF_ADMIN_KEY }}
+        run: node radar/local/run.mjs --max-minutes 100 ${{ inputs.dry_run == true && '--no-upload' || '' }}
+      - name: 更新篩選器資料
+        if: ${{ !cancelled() }}
+        id: data
+        run: python scripts/update_data.py
+      - name: 部署篩選器網頁
+        if: ${{ !cancelled() && steps.data.outcome == 'success' && inputs.dry_run != true }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          node web/build.mjs
+          cd cloudflare
+          npm ci
+          npx wrangler deploy --config ../web/wrangler.toml
