@@ -46,6 +46,7 @@
 import html.parser
 import json
 import re
+import ssl
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -85,9 +86,15 @@ TPEX_EXDIV_PREPOST = "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost"
 MONEYDJ_BASIC_DIV = "https://www.moneydj.com/ETF/X/Basic/Basic0005.xdjhtm?etfid={code}.TW"
 
 
+# Python 3.13 起預設加了 X.509 嚴格格式檢查，證交所／櫃買的憑證缺 Subject Key Identifier 會被拒絕。
+# 只關掉這一項；憑證鏈與網域驗證照常（瀏覽器、Node 也是這樣驗）。
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.verify_flags &= ~ssl.VERIFY_X509_STRICT
+
+
 def fetch(url, timeout=60):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
         raw = resp.read()
     for enc in ("utf-8", "big5", "cp950"):
         try:
