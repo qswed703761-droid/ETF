@@ -320,7 +320,7 @@ export async function dailyPush(env, { force = false } = {}) {
   if (await closed(today)) return "今天休市，不檢查電腦有沒有更新";
   while (await closed(prevTradingDay)) prevTradingDay = addDays(prevTradingDay, -1);
   if (lastRun < prevTradingDay) {
-    const ok = env.TG_ENABLED === "0" ? true : await tgSend(env, `⚠️ <b>ETF 雷達昨晚沒有更新</b>\n電腦最後一次上傳是 ${esc(lastRun || "從未")}，請開機後執行 radar\\local\\run.bat 補跑。`);
+    const ok = env.TG_ENABLED === "0" ? true : await tgSend(env, `⚠️ <b>ETF 雷達昨晚沒有更新</b>\n雲端最後一次上傳是 ${esc(lastRun || "從未")}，請到 GitHub → Actions → daily 查看這次執行為何沒有上傳。`);
     return ok ? "已推播（昨晚沒更新提醒）" : "Telegram 傳送失敗";
   }
   return "沒有新資料（休市日），不推播";
