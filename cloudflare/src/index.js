@@ -302,6 +302,9 @@ export async function dailyPush(env, { force = false } = {}) {
   const up = await env.DB.prepare("SELECT * FROM uploads ORDER BY day DESC LIMIT 1").first();
   const lastRun = (await env.DB.prepare("SELECT v FROM meta WHERE k='last_run'").first())?.v || "";
   const today = isoDay(twNow());
+  // 六日和國定假日不推播；沒推的結果留到下一個交易日早上再推
+  if (!force && (isWeekend(today) || (await holidaysOf(env, +today.slice(0, 4))).includes(today)))
+    return "今天休市，不推播（未推的結果留到下一個交易日）";
   if (up && (!up.notified_at || force)) {
     const rows = (await env.DB.prepare("SELECT code, name, kind, score, label, z, cur, latest FROM radar").all()).results;
     const nLv = (await env.DB.prepare("SELECT COUNT(*) n FROM levels").first()).n;
