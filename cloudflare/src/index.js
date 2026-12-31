@@ -261,6 +261,7 @@ async function ensureTables(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS levels (code TEXT PRIMARY KEY, name TEXT, label TEXT, score INTEGER, z REAL, cur REAL, latest TEXT)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS uploads (day TEXT PRIMARY KEY, uploaded_at TEXT, notified_at TEXT, n INTEGER, msg TEXT, problems TEXT)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS cards (day TEXT PRIMARY KEY, png TEXT)"),
   ]);
 }
 
@@ -276,6 +277,7 @@ async function radarUpload(env, b) {
     stmts.push(env.DB.prepare(`INSERT INTO uploads (day, uploaded_at, n, msg, problems) VALUES (?,?,?,?,?)
       ON CONFLICT(day) DO UPDATE SET uploaded_at=excluded.uploaded_at, n=excluded.n, msg=excluded.msg, problems=excluded.problems`)
       .bind(b.day, now, b.levels.length, b.msg || "", JSON.stringify((b.problems || []).slice(0, 60))));
+    if (b.card) stmts.push(env.DB.prepare("INSERT OR REPLACE INTO cards (day, png) VALUES (?,?)").bind(b.day, b.card));
   }
   for (let i = 0; i < stmts.length; i += 400) await env.DB.batch(stmts.slice(i, i + 400));
   return Response.json({ ok: true, day: b.day || null, levels: (b.levels || []).length, radar: (b.radar || []).length });
@@ -309,7 +311,12 @@ export async function dailyPush(env, { force = false } = {}) {
     const rows = (await env.DB.prepare("SELECT code, name, kind, score, label, z, cur, latest FROM radar").all()).results;
     const nLv = (await env.DB.prepare("SELECT COUNT(*) n FROM levels").first()).n;
     const run = { msg: `共算出 ${nLv} 檔 ETF 的罕見度（篩選器「罕見」欄）` };
-    const ok = env.TG_ENABLED === "0" ? true : await tgSend(env, dailyText(env, up.day, run, rows, JSON.parse(up.problems || "[]").length ? [`${JSON.parse(up.problems).length} 檔算不出來（資料不足或除息資料對不上）`] : []));
+    const errs = JSON.parse(up.problems || "[]").length ? [`${JSON.parse(up.problems).length} 檔算不出來（資料不足或除息資料對不上）`] : [];
+    const card = (await env.DB.prepare("SELECT png FROM cards WHERE day=?").bind(up.day).first())?.png;
+    let ok;
+    if (env.TG_ENABLED === "0") ok = true;
+    else if (card && await tgSendPhoto(env, Uint8Array.from(atob(card), c => c.charCodeAt(0)), dailyCaption(env, up.day, rows))) ok = true;
+    else ok = await tgSend(env, dailyText(env, up.day, run, rows, errs));
     if (ok) await env.DB.prepare("UPDATE uploads SET notified_at=? WHERE day=?").bind(new Date().toISOString(), up.day).run();
     return ok ? `已推播 ${up.day}` : "Telegram 傳送失敗";
   }
@@ -371,6 +378,43 @@ async function tgSend(env, text) {
       r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body });
     }
     if (!r.ok) { okAll = false; console.log(`Telegram 傳送失敗 …${cid.slice(-4)} HTTP ${r.status}`); }
+  }
+  return okAll;
+}
+
+/** 圖片推播的說明文字（照片的 caption，最多 1024 字元）：只放標題、摘要、連結 */
+function dailyCaption(env, day, rows) {
+  const [, m, d] = day.split("-").map(Number);
+  const w = WEEK[new Date(day + "T00:00:00Z").getUTCDay()];
+  const hit = rows.filter(r => r.latest === day && LV[r.label] >= 2);
+  const L = [`<b>ETF 回檔雷達　${m}/${d}（${w}）收盤</b>`];
+  L.push(hit.length ? `${hit.length} 檔跌到「稀少」以上，${esc(hit[0].code)} 分數最高` : "沒有 ETF 跌到「稀少」等級");
+  if (env.SITE_URL) L.push(`${esc(env.SITE_URL)}/radar`);
+  L.push("<i>收盤統計，不是投資建議</i>");
+  return L.join("\n").slice(0, 1024);
+}
+
+/** 用 sendPhoto 發圖片；失敗（或沒有圖）回傳 false，由呼叫端改用文字 */
+async function tgSendPhoto(env, png, caption) {
+  const token = env.TG_TOKEN;
+  const ids = String(env.TG_CHAT_IDS || "").split(",").map(s => s.trim()).filter(Boolean);
+  if (!token || !ids.length) return false;
+  let okAll = true;
+  for (const cid of ids) {
+    const url = `${env.TG_API || "https://api.telegram.org"}/bot${token}/sendPhoto`;
+    const send = () => {
+      const f = new FormData();
+      f.append("chat_id", cid); f.append("caption", caption); f.append("parse_mode", "HTML");
+      f.append("photo", new Blob([png], { type: "image/png" }), "radar.png");
+      return fetch(url, { method: "POST", body: f });
+    };
+    let r = await send();
+    if (r.status === 429) {
+      const j = await r.json().catch(() => ({}));
+      await sleep(Math.min((j.parameters || {}).retry_after || 5, 30) * 1000);
+      r = await send();
+    }
+    if (!r.ok) { okAll = false; console.log(`Telegram 圖片傳送失敗 …${cid.slice(-4)} HTTP ${r.status}`); }
   }
   return okAll;
 }

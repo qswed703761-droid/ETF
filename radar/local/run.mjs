@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compute, forPage, CODES as RADAR14, rocToIso } from "../../cloudflare/src/radar.js";
+import { renderCard } from "./card.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
@@ -289,9 +290,17 @@ if (onlyCodes) { log("有指定 --codes：不上傳（避免蓋掉完整結果�
 if (blocked.TWSE || failed > fetched) { log("抓資料不完整（證交所被擋或多數失敗），不上傳"); process.exit(1); }
 if (!levels.length) { log("沒有算出任何結果，不上傳"); process.exit(1); }
 const key = (process.env.ETF_ADMIN_KEY || fs.readFileSync(KEY_FILE, "utf8")).trim();
+// 推播用的卡片圖（失敗就不附，推播退回文字版）
+let card = null;
+try {
+  const rows = radar.filter(r => r.latest === LATEST).sort((a, b) => b.score - a.score || a.z - b.z);
+  const png = rows.length ? await renderCard({ day: LATEST, rows }) : null;
+  card = png ? Buffer.from(png).toString("base64") : null;
+  log(card ? `卡片圖 ${Math.round(card.length / 1024)} KB` : "卡片圖沒產生（沒有 Playwright 或沒有資料）");
+} catch (e) { log("卡片圖產生失敗：", e.message || e); }
 const res = await fetch(`${SITE}/api/radar-upload?key=${encodeURIComponent(key)}`, {
   method: "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify({ day: LATEST, ranOn: today, levels, radar, problems, msg: `共 ${levels.length} 檔` }),
+  body: JSON.stringify({ day: LATEST, ranOn: today, levels, radar, problems, card, msg: `共 ${levels.length} 檔` }),
 });
 log("上傳結果：", res.status, (await res.text()).slice(0, 200));
 process.exit(res.ok ? 0 : 1);

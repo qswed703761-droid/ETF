@@ -34,6 +34,12 @@ jobs:
           path: radar/cache
           key: radar-cache-${{ github.run_id }}
           restore-keys: radar-cache-
+      - name: 安裝推播卡片圖工具（失敗也不影響上傳，推播會退回文字）
+        continue-on-error: true
+        run: |
+          cd radar/local
+          npm i --no-save playwright@1.56.0
+          npx playwright install --with-deps chromium
       - name: 算罕見度
         env:
           ETF_ADMIN_KEY: ${{ secrets.ETF_ADMIN_KEY }}
