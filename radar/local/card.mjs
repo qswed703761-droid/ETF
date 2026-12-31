@@ -33,7 +33,7 @@ export function cardHtml({ day, rows, hitCount }) {
   h1{font-size:24px;margin:6px 0 2px;color:#1d2d44}
   .sub{font-size:14px;color:#555}
   .box{background:#fff;border-radius:14px;margin-top:12px;padding:6px 14px}
-  .row{display:grid;grid-template-columns:120px 96px 1fr 88px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
+  .row{display:grid;grid-template-columns:128px 84px 90px 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
   .row:last-child{border-bottom:none}
   .code{font-size:17px;font-weight:700;color:#1d2d44}
   .name{font-size:12px;color:#666;margin-top:2px}
@@ -49,7 +49,7 @@ export function cardHtml({ day, rows, hitCount }) {
     <h1>${Number(m)}/${Number(d)}（${w}）收盤</h1>
     <div class="sub">${esc(summary)}</div>
     <div class="box">${list}</div>
-    <div class="foot">「稀少」以上＝10日跌幅相對歷史分布很少見（Z 值跌破 −1σ 等級）。計算採還原股價。</div>
+    <div class="foot">分級依 10 日漲跌的 Z 值：≤−1σ 少見、≤−2σ 稀少、≤−3σ 極罕見。計算採還原股價。</div>
     <div class="warn">僅為歷史統計，不代表未來績效，非投資建議。</div>
   </div></body></html>`;
 }
