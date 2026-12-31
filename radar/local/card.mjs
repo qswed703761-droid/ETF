@@ -27,7 +27,7 @@ export function cardHtml({ day, rows, hitCount }) {
   const summary = hitCount ? `${hitCount} 檔跌到「稀少」以上` : "沒有 ETF 跌到「稀少」等級";
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   *{box-sizing:border-box}
-  body{margin:0;background:#f4eee4;font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#222}
+  body{margin:0;background:#f4eee4;font-family:"Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",system-ui,sans-serif;color:#222}
   .card{width:440px;padding:18px 18px 14px}
   .top{display:flex;justify-content:space-between;color:#7a5a2b;font-size:13px}
   h1{font-size:24px;margin:6px 0 2px;color:#1d2d44}
